@@ -29,6 +29,10 @@ Föyün `index.html` dosyasında yalnızca `<section>` bölümlerini doldur. Her
 
 Hepsinin çalışan örneği `sablon/ornek/index.html` dosyasındadır.
 
+## Tema
+
+Renkler ve yazı tipleri `site/tema.css` içindedir. Açık ve koyu görünüm cihaz ayarını izler.
+
 ## Yerelde açmak
 
 `index.html` dosyasını tarayıcıda aç, kurulum gerekmez. `datas` arşivi için sayfanın HTTPS veya `localhost` üzerinden açılması gerekir:
@@ -41,4 +45,4 @@ Tarih hesabının testleri: `node --test test/plan.test.cjs`
 
 ## Yayın
 
-GitHub Pages kaynağı olarak `main` dalının kök klasörünü seç. Formüller, siteyle birlikte gelen KaTeX ile çizilir (MIT, `site/katex/LICENSE`).
+GitHub Pages kaynağı olarak `main` dalının kök klasörünü seç. Formüller, siteyle birlikte gelen KaTeX ile çizilir (MIT, `site/katex/LICENSE`). Yazı tipleri IBM Plex Sans ve IBM Plex Mono (OFL, `site/yazi/LICENSE`).
