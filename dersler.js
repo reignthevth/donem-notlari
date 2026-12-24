@@ -1,0 +1,36 @@
+// Sitedeki ders ve föy listesi. Yeni föy eklerken değiştirilen tek dosya budur.
+// id: klasör adı. Kayıtlar bu ada bağlıdır, sonradan değiştirme.
+// renk: yesil, mavi veya mor. simge: 40×36 alanda çizilen SVG yolu.
+// foyler: {no: 2, baslik: "Kısa başlık"} → <id>/foy-02/index.html sayfasını açar.
+const DERSLER = [
+  {
+    id: "sinyaller",
+    ad: "Sinyaller ve Sistemler",
+    almanca: "Signale und Systeme",
+    renk: "yesil",
+    simge: "M2 18H38M2 18Q8 -4 14 18T26 18T38 18",
+    foyler: [
+      {no: 1, baslik: ""},
+    ],
+  },
+  {
+    id: "olasilik",
+    ad: "Olasılık Teorisi",
+    almanca: "Wahrscheinlichkeitstheorie",
+    renk: "mavi",
+    simge: "M2 31H38M3 29C13 29 14 5 20 5S27 29 37 29M20 5V31",
+    foyler: [
+      {no: 1, baslik: ""},
+    ],
+  },
+  {
+    id: "matematik-3",
+    ad: "Yüksek Matematik 3",
+    almanca: "Höhere Mathematik 3",
+    renk: "mor",
+    simge: "M27 6C25 1 20 3 19 10L16 27C15 34 10 35 8 30M25 18A7 7 0 1 1 11 18A7 7 0 1 1 25 18",
+    foyler: [
+      {no: 1, baslik: ""},
+    ],
+  },
+]

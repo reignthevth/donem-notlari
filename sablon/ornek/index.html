@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bileşen örnekleri</title>
+<link rel="stylesheet" href="../../site/katex/katex.min.css">
+<link rel="stylesheet" href="../../site/site.css">
+<link rel="stylesheet" href="../../site/tekrar.css">
+<script defer src="../../site/katex/katex.min.js"></script>
+<script defer src="../../site/katex/auto-render.min.js"></script>
+<script defer src="../../dersler.js"></script>
+<script defer src="../../site/plan.js"></script>
+<script defer src="../../site/ortak.js"></script>
+<script defer src="../../site/grafik.js"></script>
+<script defer src="../../site/foy.js"></script>
+<script defer src="../../site/tekrar.js"></script>
+</head>
+<body>
+<main>
+
+<section id="basla" data-nav="Metin ve bağlantı">
+<p class="intro">Bu sayfa ders notu değildir. Föy yazarken kullanabileceğin parçaları gösterir. Kaynağından kopyalayıp föyüne yapıştır.</p>
+<div class="flow">
+<h3>Kavram haritası</h3>
+<p><a href="#formul"><strong>Formül</strong> → Satır içi ve ayrı satır</a></p>
+<p><a href="#grafikler"><strong>Grafik</strong> → Kaydırıcılı ve ayrık</a></p>
+</div>
+</section>
+
+<section id="formul">
+<h2>Formül ve çözüm</h2>
+<p>Satır içi formül \(y = ax + b\) biçiminde yazılır.</p>
+<div class="formula">\[ y = ax + b \] <a href="#f-dogru">Adımları göster</a></div>
+<div class="flow">
+<strong>Örnek</strong>
+<p>\(a=2\), \(b=1\) ve \(x=3\) için \(y\) kaçtır?</p>
+<details><summary>Çözümü göster</summary>
+<p>\(y = 2\cdot 3 + 1 = 7\)</p>
+</details>
+</div>
+</section>
+
+<section id="grafikler">
+<h2>Grafik</h2>
+<h3>Kaydırıcılı</h3>
+<div id="g-dogru"></div>
+<h3>Ayrık değerler</h3>
+<div id="g-ayrik"></div>
+</section>
+
+<section id="test">
+<h2>Kendini dene</h2>
+<ol class="sorular">
+<li>\(y = 2x + 1\) doğrusunun eğimi kaçtır?
+  <ul><li>\(1\)</li><li class="dogru">\(2\)</li><li>\(3\)</li></ul>
+  <p>Eğim, \(x\)'in katsayısıdır.</p>
+</li>
+<li>\(x = 0\) için \(y = 2x + 1\) kaçtır?
+  <ul><li class="dogru">\(1\)</li><li>\(0\)</li><li>\(2\)</li></ul>
+  <p>\(2\cdot 0 + 1 = 1\)</p>
+</li>
+</ol>
+</section>
+
+<section id="formuller">
+<h2>Formüller</h2>
+<div class="fxgroup"><h3>Doğrular</h3>
+<details class="fx" id="f-dogru" data-konu="formul">
+<summary><strong>Doğru denklemi · Geradengleichung</strong> \[ y = ax + b \]</summary>
+<ol>
+<li>Eğimi iki noktadan bul. \[ a = \frac{y_2-y_1}{x_2-x_1} \]</li>
+<li>Bir noktayı yerine yazıp \(b\)'yi çöz. \[ b = y_1 - a x_1 \]</li>
+</ol>
+</details>
+</div>
+</section>
+
+</main>
+<script type="module">
+grafik("#g-dogru", {
+  aciklama: "İki doğrunun grafiği",
+  x: [-5, 5], y: [-10, 10],
+  kaydirici: {
+    a: {ad: "Eğim a", min: -3, max: 3, adim: 0.5, deger: 1},
+    b: {ad: "Kesişim b", min: -5, max: 5, adim: 1, deger: 2},
+  },
+  egriler: [
+    {ad: "ax + b", f: (x, p) => p.a * x + p.b},
+    {ad: "ax", f: (x, p) => p.a * x},
+  ],
+  not: p => `x = 0 noktasında y = ${p.b}.`,
+})
+grafik("#g-ayrik", {
+  aciklama: "Tam sayılarda n kare",
+  x: [-4, 4], xAd: "n", ayrik: true,
+  egriler: [{ad: "n²", f: n => n * n}],
+})
+</script>
+</body>
+</html>
