@@ -1,0 +1,25 @@
+.hm-sayfa{width:min(92%,780px);margin:38px auto 80px}
+.hm-sayfa h1{margin:6px 0 12px}
+.tam-plan{display:block;color:var(--accent);padding:12px 18px;font-weight:600}
+hm3-plan{display:block;line-height:1.45;overflow-wrap:anywhere}
+.ders hm3-plan{padding:0 12px 12px;font-size:14px}
+hm3-plan progress{display:block;width:100%;height:10px;accent-color:var(--accent);margin:8px 0}
+hm3-plan small{display:block;color:var(--muted-foreground);font-size:13px;margin:6px 0 14px}
+hm3-plan details.hm-v{margin:8px 0;background:var(--bg);border:1px solid var(--border);border-radius:5px}
+hm3-plan .hm-v>summary,.ders hm3-plan .hm-v>summary{display:flex;align-items:center;gap:10px;padding:14px 12px;cursor:pointer;font-weight:600;line-height:1.4;color:var(--ink);list-style:none}
+hm3-plan summary::-webkit-details-marker{display:none}
+hm3-plan summary span,hm3-plan output{color:var(--accent);font:500 13px var(--mono)}
+hm3-plan output{margin-left:auto;white-space:nowrap}
+hm3-plan summary:after{content:"+";color:var(--accent)}
+hm3-plan details[open]>summary:after{content:"−"}
+hm3-plan summary:hover,hm3-plan details[open]>summary{background:var(--tint)}
+hm3-plan .hm-ic{padding:0 14px 12px}
+hm3-plan .hm-ic p{margin:12px 0;font-size:inherit}
+hm3-plan .hm-grup{display:block;margin:16px 0 4px;color:var(--accent);font-size:14px}
+hm3-plan .hm-satir{display:flex;align-items:center;border-top:1px solid var(--border);min-height:44px}
+hm3-plan .hm-satir label{display:grid;place-items:center;min-width:42px;min-height:44px;cursor:pointer;margin-left:-8px}
+hm3-plan input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);cursor:pointer;margin:0}
+hm3-plan .hm-satir a{padding:10px 0;flex:1;color:var(--ink);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:4px}
+hm3-plan .hm-satir a:hover{color:var(--accent)}
+hm3-plan .hm-satir a:after{content:" ↗";color:var(--accent)}
+hm3-plan .hm-satir:has(:checked) a{color:var(--muted-foreground)}

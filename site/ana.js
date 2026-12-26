@@ -14,7 +14,12 @@
       <div class="ders-bas">${Site.simge(d.simge, 38)}<h2 id="d-${d.id}">${kacis(d.ad)}</h2><p lang="de">${kacis(d.almanca)}</p></div>
       <div>${hepsi.filter(f => f.ders===d).map(f => `<a class="foy" href="${kacis(f.url)}">
         <span class="foy-ad"><strong>${f.ad}</strong>${f.baslik?`<span>${kacis(f.baslik)}</span>`:""}</span>
-        <small>${Site.adim(f.n)}</small>${Site.cubuk(f.n)}<b data-tone="${f.tone}">${f.note}</b></a>`).join("") || '<p class="tiny">Henüz föy yok.</p>'}${Site.eslestirme(d)}</div>
+        <small>${Site.adim(f.n)}</small>${Site.cubuk(f.n)}<b data-tone="${f.tone}">${f.note}</b></a>`).join("") || '<p class="tiny">Henüz föy yok.</p>'}${Site.eslestirme(d)}
+      ${d.id==="matematik-3" ? `<details class="vl-ubung" id="hm3">
+        <summary>Video çalışma planı · V1–V13</summary>
+        <a class="tam-plan" href="matematik-3/index.html">Tam sayfada aç →</a>
+        <hm3-plan></hm3-plan>
+      </details>` : ""}</div>
     </section>`).join("")
     const gelen = hepsi.filter(f => f.due).sort((a,b) => a.due.localeCompare(b.due))
     sira.innerHTML = '<h2>Sıradaki tekrarlar</h2>'+(gelen.length
