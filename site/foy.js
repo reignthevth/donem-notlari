@@ -23,7 +23,7 @@
     <input id="find" type="search" placeholder="Konu ara" aria-label="Föyde bir terim ara"></div>
     <div id="results" hidden></div></header>`))
   const layout = yeni('<div class="layout"></div>')
-  const nav = yeni(`<nav id="nav" aria-label="Konu dizini"><div id="tekrar-listesi" hidden></div>
+  const nav = yeni(`<nav id="nav" aria-label="Konu dizini">${Site.eslestirme(simdi?.ders, true)}<div id="tekrar-listesi" hidden></div>
     <span class="cap">${simdi?"FÖY "+iki(simdi.no)+" / ":""}İÇİNDEKİLER</span></nav>`)
   main.before(layout)
   layout.append(nav, yeni(`<a id="localData" href="${kok}data/index.html${simdi?"?foy="+simdi.id:""}">datas</a>`), main)

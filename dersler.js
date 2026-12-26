@@ -8,7 +8,20 @@ const DERSLER = [
     ad: "Sinyaller ve Sistemler",
     almanca: "Signale und Systeme",
     renk: "yesil",
-    calismaPlani: "sinyaller/calisma-plani/index.html",
+    // Genel Vorlesung–Übung planı, SuS dersinin tüm föylerinde ortaktır.
+    calismaPlani: [
+      {no: 1, vl: "1"},
+      {no: 2, vl: "2–3"},
+      {no: 3, vl: "2–4"},
+      {no: 4, vl: "5–6"},
+      {no: 5, vl: "7"},
+      {no: 6, vl: "7–9"},
+      {no: 7, vl: "6–7, 10"},
+      {no: 8, vl: "11–12"},
+      {no: 9, vl: "12–14", not: "*"},
+      {no: 10, vl: "12–15"},
+    ],
+    calismaPlaniNotu: "* Übung 9 için VL 15’in Differenzengleichung bölümü de faydalıdır.",
     simge: "M2 18H38M2 18Q8 -4 14 18T26 18T38 18",
     foyler: [
       {no: 1, baslik: ""},

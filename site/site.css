@@ -59,3 +59,19 @@ nav a.empty:not(.active){color:var(--muted-foreground)}
 #sira a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:13px 4px;border-bottom:1px solid var(--border)}#sira a:hover{background:var(--tint);text-decoration:none}
 .sira-ad,.sira-gun{display:flex;align-items:center;gap:10px}.sira-ad .simge{color:var(--accent);flex:none}.sira-gun time{color:var(--muted-foreground);font-size:14px}
 @media(max-width:860px){#dersler{grid-template-columns:1fr}.ders{margin-bottom:16px}.ana{padding-top:28px}header .brand>span{display:none}.ana-ust .brand>span{display:inline}.ana-ust .brand{font-size:17px;gap:9px}}
+
+/* SuS genel Vorlesung–Übung eşleştirmesi: ders kartı ve sol dizin. */
+.vl-ubung{background:var(--bg);font-size:13px}
+nav .vl-ubung{border:1px solid var(--border);border-radius:4px;margin:0 0 16px;overflow:hidden}
+.ders .vl-ubung{border-top:1px solid var(--border)}
+.vl-ubung summary{cursor:pointer;color:var(--accent);font-weight:600;padding:11px 10px;line-height:1.35}
+.ders .vl-ubung summary{padding:14px 18px;font-size:14px}
+.vl-ubung summary:hover,.vl-ubung[open] summary{background:var(--tint)}
+.vl-ubung table{width:100%;border-collapse:collapse;line-height:1.4;text-align:left;font-variant-numeric:tabular-nums}
+.vl-ubung th,.vl-ubung td{padding:6px 9px;border-top:1px solid var(--border);white-space:nowrap;vertical-align:middle}
+.vl-ubung thead th{font-weight:600;color:var(--muted-foreground)}
+.vl-ubung tbody th{font-weight:400}
+.vl-ubung td:last-child{font-weight:600;color:var(--accent)}
+.vl-ubung sup{font-size:10px}
+.vl-ubung-not{margin:8px 10px 11px;font-size:12px;line-height:1.4;color:var(--muted-foreground)}
+@media(max-width:860px){nav .vl-ubung summary{min-height:44px;padding:13px 10px}}

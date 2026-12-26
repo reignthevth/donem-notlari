@@ -3,6 +3,18 @@ const Site = (() => {
   const kok = new URL("..", document.currentScript.src).href
   const iki = n => String(n).padStart(2, "0")
   const kacis = s => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll('"',"&quot;")
+  // Dersin genel çalışma planını, sayfa değiştirmeden açılabilen bir tablo olarak göster.
+  function eslestirme(ders, acik=false) {
+    if (!Array.isArray(ders?.calismaPlani) || !ders.calismaPlani.length) return ""
+    return `<details class="vl-ubung"${acik?" open":""}>
+      <summary>Vorlesung–Übung eşleştirmesi</summary>
+      <table aria-label="Vorlesung ve Übung eşleştirmesi">
+        <thead><tr><th scope="col">Übung</th><th scope="col">Gerekli VL</th></tr></thead>
+        <tbody>${ders.calismaPlani.map(es => `<tr><th scope="row">Übung ${kacis(es.no)}</th><td>VL ${kacis(es.vl)}${es.not?`<sup>${kacis(es.not)}</sup>`:""}</td></tr>`).join("")}</tbody>
+      </table>
+      ${ders.calismaPlaniNotu?`<p class="vl-ubung-not">${kacis(ders.calismaPlaniNotu)}</p>`:""}
+    </details>`
+  }
   const katalog = DERSLER.flatMap(ders => ders.foyler.map(foy => ({
     ders, no: foy.no, id: ders.id+"/"+foy.no,
     ad: "Föy "+foy.no,
@@ -28,5 +40,5 @@ const Site = (() => {
   const adim = n => n>6 ? "6/6 +"+(n-6) : n+"/6"
   const simge = (d, en=30) => `<svg class="simge" viewBox="0 0 40 36" width="${en}" height="${en*.9}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
   const marka = simge("M4 10L20 3L36 10L20 17ZM4 18L20 25L36 18M4 26L20 33L36 26", 32)+"<span>Dönem Notları</span>"
-  return {kok, iki, kacis, katalog, simdi, listedeYok:!!yol&&!simdi, tekrarOneki, tekrarAnahtari, bolumAnahtari, durum, cubuk, adim, simge, marka}
+  return {kok, iki, kacis, eslestirme, katalog, simdi, listedeYok:!!yol&&!simdi, tekrarOneki, tekrarAnahtari, bolumAnahtari, durum, cubuk, adim, simge, marka}
 })()
