@@ -24,7 +24,8 @@ const DERSLER = [
     calismaPlaniNotu: "* Übung 9 için VL 15’in Differenzengleichung bölümü de faydalıdır.",
     simge: "M2 18H38M2 18Q8 -4 14 18T26 18T38 18",
     foyler: [
-      {no: 1, baslik: ""},
+      {no: 1, baslik: "Zeitkontinuierliche Signale"},
+      {no: 2, baslik: "Signalräume"},
     ],
   },
   {

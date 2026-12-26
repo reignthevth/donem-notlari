@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signalräume · Sinyaller ve Sistemler</title>
+<link rel="stylesheet" href="../../site/katex/katex.min.css">
+<link rel="stylesheet" href="../../site/tema.css">
+<link rel="stylesheet" href="../../site/site.css">
+<link rel="stylesheet" href="../../site/tekrar.css">
+<script defer src="../../site/katex/katex.min.js"></script>
+<script defer src="../../site/katex/auto-render.min.js"></script>
+<script defer src="../../dersler.js"></script>
+<script defer src="../../site/plan.js"></script>
+<script defer src="../../site/ortak.js"></script>
+<script defer src="../../site/grafik.js"></script>
+<script defer src="../../site/foy.js"></script>
+<script defer src="../../site/tekrar.js"></script>
+</head>
+<body>
+<main>
+
+<section id="basla" data-nav="Kavram haritası">
+<p class="intro">Signalräume: Sinyalleri uzaylar içinde sınıflandırıyoruz; iç çarpım ve norm ile sinyallerin benzerliğini ve büyüklüğünü ölçüyoruz. Ardından enerji ve ortalama güç ayrımını öğreniyoruz.</p>
+<div class="flow">
+  <h3>Kavram haritası</h3>
+  <p><a href="#konu-1"><strong>Linearer Raum</strong> → Toplama ve skaler çarpmaya kapalılık</a></p>
+  <p><a href="#inneres-produkt"><strong>Inneres Produkt</strong> → İç çarpımın özellikleri ve açı</a></p>
+  <p><a href="#orthogonalitaet"><strong>Orthogonalität</strong> → Dik ve birim uzunluklu elemanlar</a></p>
+  <p><a href="#norm"><strong>Norm</strong> → Uzunluk ve üç özellik</a></p>
+  <p><a href="#l2"><strong>\(L^2\)</strong> → Enerji, sinyallerin iç çarpımı ve eşitlik</a></p>
+  <p><a href="#lebesgue"><strong>Lebesgue-Integral</strong> → Riemann integralinden farkı</a></p>
+  <p><a href="#l1"><strong>\(L^1\)</strong> → Mutlak integrallenebilir sinyaller</a></p>
+  <p><a href="#linfty"><strong>\(L^\infty\)</strong> → Esasen sınırlı sinyaller</a></p>
+  <p><a href="#leistung"><strong>Leistungssignale</strong> → Ortalama güç ve karşılaştırma</a></p>
+</div>
+<p class="tiny">Vorlesung 2 (Folie 1–17) · Übung 2'de enerji ve Orthogonalität konularının temeli.</p>
+</section>
+
+<section id="konu-1" data-nav="Linearer Raum & Signalraum">
+<h2>Linearer Raum und Signalraum</h2>
+<p>Boş olmayan bir eleman kümesi, alıştığımız vektör uzayı işlemleri altında toplama ve skalerle çarpmaya kapalıysa linearer Raum oluşturur.</p>
+<div class="formula">\[\begin{aligned}
+x,y\in V &\Rightarrow x+y\in V\\
+x\in V,\ \alpha\in\mathbb C &\Rightarrow \alpha x\in V
+\end{aligned}\]</div>
+<p>Elemanları sinyallerden oluşan bir linearer Raum'a <strong>Signalraum</strong> denir. Buradaki çarpma, iki sinyalin birbiriyle çarpımı değil, sinyalin bir skalerle çarpılmasıdır.</p>
+</section>
+
+<section id="inneres-produkt" data-nav="Inneres Produkt">
+<h2>İç çarpım · Inneres Produkt</h2>
+<p>İç çarpım, iki elemanı alıp kompleks bir sayı üreten işlemdir. Sezgisel olarak elemanların birbirine benzerliğini ifade eder.</p>
+<div class="formula">\[\langle\cdot,\cdot\rangle:V\times V\to\mathbb C\]</div>
+<p><strong>Önemli:</strong> \(\langle x,y\rangle\) her uzayda aynı şekilde hesaplanmaz. Kompleks sayılar üzerinde birinci argümanda lineer standart iç çarpım \(\langle x,y\rangle=xy^*\)'dır. Sinyaller için ileride integral kullanacağız.</p>
+<h3>Üç özellik</h3>
+<ol>
+<li><strong>Positiv-definit</strong>: \(\langle x,x\rangle\ge0\), \(\langle x,x\rangle=0\iff x=0\). Bu koşul elemanın kendisiyle iç çarpımı içindir.</li>
+<li><strong>Hermitesch</strong>: \(\langle x,y\rangle=\langle y,x\rangle^*\). Sıra değiştiğinde kompleks eşlenik alınır.</li>
+<li><strong>Linear im ersten Argument</strong>: \(\langle x+y,z\rangle=\langle x,z\rangle+\langle y,z\rangle\), \(\langle\alpha x,y\rangle=\alpha\langle x,y\rangle\).</li>
+</ol>
+<div class="flow">
+<strong>Hermitesch özelliğini gösterme</strong>
+<p>Standart kompleks iç çarpım tanımını kullanırsak:</p>
+\[\langle y,x\rangle^*=(yx^*)^*=y^*x=xy^*=\langle x,y\rangle\]
+<p>\(x=2+j,y=3\) için \(\langle x,y\rangle=6+3j\), \(\langle y,x\rangle=6-3j\). \(x\) değişmedi; ikinci argümanda olduğu için eşleniği alındı.</p>
+<p>Lineerlik de dağıtma özelliğinden gelir: \((x+y)z^*=xz^*+yz^*\) ve \((\alpha x)y^*=\alpha(xy^*)\).</p>
+</div>
+<h3>Öklid uzayında açı · Winkel</h3>
+<p>Reel vektörler için standart iç çarpım \(\langle x,y\rangle=\sum_{k=1}^d x_k y_k\) biçimindedir. Sıfırdan farklı iki vektör arasındaki açı \(\alpha\) ile ilişki:</p>
+<div class="formula">\[\langle x,y\rangle=\|x\|\,\|y\|\cos\alpha\]\[\alpha=\arccos\!\left(\frac{\langle x,y\rangle}{\|x\|\,\|y\|}\right)\]</div>
+<p>Cauchy–Schwarz-Ungleichung: \(|\langle x,y\rangle|^2\le\langle x,x\rangle\langle y,y\rangle\).</p>
+</section>
+
+<section id="orthogonalitaet" data-nav="Orthogonal & Orthonormal">
+<h2>Orthogonalität</h2>
+<p>İki farklı, sıfırdan farklı elemanın iç çarpımı 0 ise birbirlerine orthogonal'dir. Reel Öklid uzayında bu, aralarındaki açının \(90^\circ\) olduğu anlamına gelir.</p>
+<div class="formula">\[\langle x,y\rangle=0\qquad (x\ne y),\quad\langle x,x\rangle\ne0\]</div>
+<p>Orthogonal bir kümedeki her elemanın normu ayrıca 1 ise küme <strong>orthonormal</strong> olur.</p>
+<div class="formula">\[\langle x,y\rangle=0,\qquad
+\langle x,x\rangle=\langle y,y\rangle=1\]</div>
+<p>Orthogonal = birbirine dik; orthonormal = birbirine dik ve birim uzunluklu. Bu fikir Fourierreihe için önemlidir.</p>
+<div class="flow"><strong>Örnek</strong><p>\(x=(1,0)\), \(y=(0,1)\) için \(\langle x,y\rangle=0\) ve \(\|x\|=\|y\|=1\). Bu iki vektör orthonormal bir küme oluşturur.</p></div>
+</section>
+
+<section id="norm" data-nav="Norm">
+<h2>Norm</h2>
+<p>Norm, bir elemanın büyüklüğünü ölçerek reel bir sayı verir: \(\|\cdot\|:V\to\mathbb R\).</p>
+<h3>Üç özellik</h3>
+<ol>
+<li><strong>Positiv-definit:</strong> \(\|x\|\ge0\), \(\|x\|=0\iff x=0\).</li>
+<li><strong>Homogen:</strong> \(\|\alpha x\|=|\alpha|\|x\|\). Mutlak değer alınan \(\alpha\) skaleridir.</li>
+<li><strong>Dreiecksungleichung:</strong> \(\|x+y\|\le\|x\|+\|y\|\).</li>
+</ol>
+<h3>Öklid normu ve iç çarpım</h3>
+<p>Öklid normu vektörün orijine uzaklığıdır. Her iç çarpım kendi normunu oluşturur:</p>
+<div class="formula">\[\|x\|=\sqrt{\langle x,x\rangle}\]\[\text{Für } x\in\mathbb R^d:\quad \|x\|=\sqrt{\sum_{k=1}^d x_k^2}\]</div>
+<p>Kompleks sayıda standart iç çarpımdan elde edilen norm, mutlak değerdir: \(\|x\|=\sqrt{xx^*}=|x|\).</p>
+<div class="flow"><strong>Örnek</strong><p>\(x=(3,4)\) için \(\|x\|=5\). \(z=3+4j\) için de \(\|z\|=\sqrt{(3+4j)(3-4j)}=5\).</p></div>
+</section>
+
+<section id="l2" data-nav="L² & Energie">
+<h2>Signalraum \(L^2\) · Energiesignale</h2>
+<p>Bir sinyalin \(I\) aralığındaki enerjisi, mutlak değerinin karesinin integralidir. Bu enerji sonluysa sinyal \(L^2(I)\) uzayındadır.</p>
+<div class="formula">\[E=\int_I|x(t)|^2\,dt&lt;\infty\]</div>
+<p>\(I=\mathbb R\) veya \(I=[a,b]\) olabilir. Grafiksel olarak enerji, \(|x(t)|^2\) grafiğinin altında kalan alandır.</p>
+<h3>Sinyallerin iç çarpımı</h3>
+<p>Kompleks sayılarda iç çarpım \(xy^*\) biçimindeydi. Sinyaller fonksiyon oldukları için bütün interval boyunca integral alırız:</p>
+<div class="formula">\[\langle x,y\rangle=\int_I x(t)y^*(t)\,dt\]</div>
+<p>Enerjiyi elde etmek için \(y=x\) koyarız ve \(xx^*=|x|^2\) özdeşliğini kullanırız:</p>
+<div class="formula">\[\begin{aligned}
+\langle x,x\rangle&=\int_I x(t)x^*(t)\,dt\\
+&=\int_I |x(t)|^2\,dt\\
+&=E
+\end{aligned}\]\[\boxed{E=\langle x,x\rangle=\|x\|_2^2}\]</div>
+<p>İç çarpım ve enerji iki ayrı hesaplama yöntemi değildir: burada iç çarpım zaten integral üzerinden tanımlanmıştır. Norm ise bu enerjinin kareköküdür.</p>
+<h3>Orthogonalität komplexer Schwingungen</h3>
+<p>\(T&gt;0\), \(\omega_0=2\pi/T\) ve \(n\in\mathbb Z\) için:</p>
+<div class="formula">\[e_n(t)=\frac{1}{\sqrt T}e^{j\omega_0nt}\]</div>
+<p>Bu sinyaller \(L^2([-T/2,T/2])\) uzayında orthonormal bir kümedir:</p>
+<div class="formula">\[\langle e_n,e_m\rangle=\begin{cases}1&n=m\\0&n\ne m\end{cases}\]</div>
+<p>Farklı indeksli kompleks salınımların iç çarpımı sıfır, aynı indeksli salınımın kendisiyle iç çarpımı 1'dir. \(1/\sqrt T\) katsayısı normu 1 yapar. Bu sonuç Fourierreihe'nin temelini oluşturur.</p>
+<h3>Gleichheit im quadratischen Mittel</h3>
+<p>Bir sinyal yalnızca t = 0'da 1, diğer bütün noktalarda 0 ise tek nokta integralde alan oluşturmadığı için normu 0 olur. Bu nedenle \(L^2\) uzayında iki sinyal, farklarının normu 0 ise eşit kabul edilir.</p>
+<div class="formula">\[\|x-y\|_2=\sqrt{\int_I|x(t)-y(t)|^2\,dt}=0\]</div>
+<p>Başka bir deyişle, ölçüsü sıfır olan farklılıkları dikkate almıyoruz.</p>
+</section>
+
+<section id="lebesgue" data-nav="Lebesgue-Integral">
+<h2>Lebesgue-Integral</h2>
+<p>\(L\) harfi, Lebesgue integralini ifade eder. Riemann integrali x eksenini parçalara ayırırken Lebesgue integrali fonksiyonun aldığı değerleri (y eksenini) gruplandırır.</p>
+<p>Para sayma örneği: Madeni paraları sırayla toplamak Riemann'a, değerlerine göre gruplayarak toplamak Lebesgue'e benzer. Riemann integrali tanımlı olduğunda iki yöntem aynı sonucu verir.</p>
+<p>Lebesgue integrali daha genel fonksiyonlarla çalışmayı sağlar. Uygun matematiksel koşullar altında limit, toplam ve integral sırası değiştirilebilir. Bu, sinyal dönüşümleri için önemlidir.</p>
+</section>
+
+<section id="l1" data-nav="L¹">
+<h2>Absolut integrierbare Signale · \(L^1\)</h2>
+<p>\(L^1(I)\) uzayı, mutlak değeri integrallenebilen sinyallerden oluşur.</p>
+<div class="formula">\[\|x\|_1=\int_I|x(t)|\,dt&lt;\infty\]</div>
+<p>Grafiksel olarak \(|x(t)|\) altında kalan alandır. \(L^2\)'den farklı olarak burada kare almıyoruz. \(L^1\) normu bir enerji hesabı değildir. Fouriertransformation yakınsaklığı için önemlidir.</p>
+</section>
+
+<section id="linfty" data-nav="L∞ & Supremum">
+<h2>Beschränkte Signale · \(L^\infty\)</h2>
+<h3>Supremum</h3>
+<p>Supremum, \(|x(t)|\)'nin en küçük üst sınırıdır (kleinste obere Schranke). Maximum değerin gerçekten alınması gerekir; supremum'a ulaşılması şart değildir.</p>
+<div class="formula">\[\sup_{t\in I}|x(t)|\]</div>
+<p>Örneğin \(|\tanh(t)|\) 1'e istediğimiz kadar yaklaşır ama ulaşmaz. Maximum yoktur; supremum 1'dir.</p>
+<div id="g-supremum"></div>
+<h3>Wesentliches Supremum</h3>
+<p>Ess sup, ölçüsü sıfır olan farklılıkları ve tekil aykırı değerleri yok sayar. Örneğin \(\tanh(t)\) sinyali yalnızca \(t=0{,}5\)'te 1,1 ve \(t=1\)'de 2 değerini alacak şekilde değiştirilmişse normal supremum 2, esas supremum 1 olur.</p>
+<h3>Definition und Norm</h3>
+<div class="formula">\[\|x\|_\infty=\operatorname{ess\,sup}_{t\in I}|x(t)|&lt;\infty\]</div>
+<p>Esas üst sınırı sonlu olan sinyaller \(L^\infty(I)\) uzayına aittir. Burada integral hesaplamıyoruz; esas üst sınıra bakıyoruz. \(L^2\)'de olduğu gibi ölçüsü sıfır olan farklılıklar aynı eleman olarak kabul edilir.</p>
+</section>
+
+<section id="leistung" data-nav="Leistungssignale & Vergleich">
+<h2>Leistungssignale · Ortalama güç</h2>
+<p>Enerji yerine birim zamana düşen ortalama enerjiyi hesaplamak için \([-T,T]\) aralığındaki enerjiyi \(2T\)'ye böler, ardından \(T\to\infty\) limitini alırız.</p>
+<div class="formula">\[P=\lim_{T\to\infty}\frac{1}{2T}\int_{-T}^{T}|x(t)|^2\,dt\]\[0&lt;P&lt;\infty\]</div>
+<p>Leistungssignal için ortalama güç sonlu ve sıfırdan büyük olmalıdır. \(P\) norm değildir; bu sinyallerin kümesi de sıfır sinyalini içermediğinden linearer Raum değildir. Ne enerjisi sonlu ne de pozitif-sonlu ortalama gücü olan sinyaller sonstige Signale olarak adlandırılır.</p>
+<h3>Signalräume karşılaştırması</h3>
+<p>\(I=\mathbb R\) için:</p>
+<div class="flow">
+<p><strong>\(L^1\):</strong> \(\int_I|x(t)|\,dt&lt;\infty\)</p>
+<p><strong>\(L^2\):</strong> \(\int_I|x(t)|^2\,dt&lt;\infty\)</p>
+<p><strong>\(L^\infty\):</strong> \(\operatorname{ess\,sup}_{t\in I}|x(t)|&lt;\infty\)</p>
+<p><strong>\(P\):</strong> \(0&lt;\lim_{T\to\infty}\frac{1}{2T}\int_{-T}^T|x(t)|^2\,dt&lt;\infty\)</p>
+</div>
+<h3>Föydeki örnekler</h3>
+<ul>
+<li><strong>Rechtecksignal:</strong> \(L^1,L^2,L^\infty\) içinde; \(P\) içinde değil. Genişliği \(2T_0\) ve genliği 1 olan dikdörtgen için \(\|r_{T_0}\|_1=2T_0\), \(E=2T_0\), \(\|r_{T_0}\|_\infty=1\), ortalama güç sıfır.</li>
+<li><strong>Einheitssprung:</strong> \(L^\infty,P\) içinde; \(L^1,L^2\) içinde değil. \(\|\theta\|_\infty=1\) ve \(P=\lim_{T\to\infty}(T/2T)=1/2\).</li>
+<li><strong>Reelles Exponentialsignal</strong> \(e^{\sigma t}\), \(\sigma\ne0\): tüm reel eksende bir yönde sınırsız büyür; bu dört sınıfın hiçbirine ait değildir.</li>
+</ul>
+</section>
+
+<section id="test">
+<h2>Kendini dene</h2>
+<ol class="sorular">
+<li>Bir Signalraum hangi iki işleme kapalı olmalıdır?
+<ul><li class="dogru">Toplama ve skalerle çarpma</li><li>İki sinyalin çarpımı ve bölme</li><li>Sadece toplama</li></ul>
+<p>Linearer Raum toplama ve skaler çarpmaya kapalıdır.</p></li>
+<li>Standart kompleks iç çarpımda \(x=2+j,y=3\) için \(\langle y,x\rangle\) nedir?
+<ul><li>\(6+3j\)</li><li class="dogru">\(6-3j\)</li><li>\(6\)</li></ul>
+<p>İkinci argüman x'in eşleniğini alırız: \(3(2-j)\).</p></li>
+<li>Orthonormal bir küme için farklı elemanlar hakkında hangisi doğrudur?
+<ul><li>İç çarpımları 1 ve normları 0'dır.</li><li class="dogru">İç çarpımları 0 ve normları 1'dir.</li><li>Yalnızca pozitif reel elemanlardan oluşur.</li></ul>
+<p>Orthogonalität ve birim norm koşullarını bir arada sağlar.</p></li>
+<li>\(\|x\|=2\) ise \(\|-3x\|\) kaçtır?
+<ul><li>\(-6\)</li><li class="dogru">6</li><li>9</li></ul>
+<p>Homogenität: \(\|-3x\|=|-3|\|x\|=6\).</p></li>
+<li>\(L^2\) sinyalinde \(\|x\|_2=3\) ise enerji nedir?
+<ul><li>3</li><li class="dogru">9</li><li>\(\sqrt3\)</li></ul>
+<p>\(E=\|x\|_2^2=\langle x,x\rangle\).</p></li>
+<li>Bir sinyal yalnızca bir noktada farklı değer alıyorsa \(L^2\)'de farkın normu nasıl olur?
+<ul><li class="dogru">0</li><li>Her zaman 1</li><li>Sonsuz</li></ul>
+<p>Tek bir nokta integralde alan oluşturmaz.</p></li>
+<li>\(\int_I|x(t)|\,dt&lt;\infty\) hangi sınıfın tanımıdır?
+<ul><li class="dogru">\(L^1\)</li><li>\(L^2\)</li><li>\(L^\infty\)</li></ul>
+<p>Mutlak değerinin integrali sonlu sinyaller \(L^1\)'dedir.</p></li>
+<li>\(|\tanh(t)|\) için \(\sup_{t\in\mathbb R}|\tanh(t)|\) kaçtır?
+<ul><li>0</li><li class="dogru">1</li><li>2</li></ul>
+<p>1'e ulaşmasa da 1 en küçük üst sınırdır.</p></li>
+<li>Einheitssprung \(\theta(t)\) sinyalinin ortalama gücü kaçtır?
+<ul><li>0</li><li class="dogru">\(1/2\)</li><li>Sonsuz</li></ul>
+<p>\([-T,T]\) aralığındaki enerji T'dir, \(2T\)'ye bölündüğünde \(P=1/2\).</p></li>
+</ol>
+</section>
+
+<section id="formuller">
+<h2>Formüller</h2>
+<div class="fxgroup"><h3>İç çarpım ve Norm</h3>
+<details class="fx" id="f-inneres" data-konu="inneres-produkt"><summary><strong>Inneres Produkt</strong> \[\langle x,y\rangle\]</summary>
+<ol><li>Kompleks sayı: \(\langle x,y\rangle=xy^*\); sinyaller için uzayın tanımına bak.</li><li>Pozitif tanımlılık: \(\langle x,x\rangle\ge0\) ve yalnızca sıfır için 0.</li><li>Hermitesch: \(\langle x,y\rangle=\langle y,x\rangle^*\).</li><li>Birinci argümanda lineerlik: toplama ve skaler çarpımı dışarı çıkar.</li></ol></details>
+<details class="fx" id="f-winkel" data-konu="inneres-produkt"><summary><strong>Winkel im euklidischen Raum</strong> \[\langle x,y\rangle=\|x\|\|y\|\cos\alpha\]</summary>
+<ol><li>İki sıfır olmayan reel vektörün iç çarpımı ve normlarını bul.</li><li>\(\alpha=\arccos(\langle x,y\rangle/(\|x\|\|y\|))\).</li><li>İç çarpım 0 ise açı \(90^\circ\).</li></ol></details>
+<details class="fx" id="f-norm" data-konu="norm"><summary><strong>Norm aus innerem Produkt</strong> \[\|x\|=\sqrt{\langle x,x\rangle}\]</summary>
+<ol><li>Reel vektör: \(\sqrt{\sum_k x_k^2}\).</li><li>Kompleks sayı: \(\sqrt{xx^*}=|x|\).</li><li>Homogenität: \(\|\alpha x\|=|\alpha|\|x\|\); üçgen eşitsizliği: \(\|x+y\|\le\|x\|+\|y\|\).</li></ol></details>
+<details class="fx" id="f-orthonormal" data-konu="orthogonalitaet"><summary><strong>Orthogonal und orthonormal</strong> \[\langle x,y\rangle=0,\quad\langle x,x\rangle=\langle y,y\rangle=1\]</summary>
+<ol><li>Farklı elemanların iç çarpımı 0 mı?</li><li>Her elemanın kendisiyle iç çarpımı 1 mi? İkisi de sağlanıyorsa orthonormal.</li></ol></details>
+</div>
+<div class="fxgroup"><h3>Signalräume ve güç</h3>
+<details class="fx" id="f-energie" data-konu="l2"><summary><strong>Energie und \(L^2\)-Norm</strong> \[E=\int_I|x(t)|^2\,dt=\langle x,x\rangle=\|x\|_2^2\]</summary>
+<ol><li>\(\langle x,y\rangle=\int_I x(t)y^*(t)\,dt\).</li><li>\(y=x\) koy: \(xx^*=|x|^2\).</li><li>Enerji sonluysa \(x\in L^2(I)\), norm \(\sqrt E\).</li></ol></details>
+<details class="fx" id="f-schwingungen" data-konu="l2"><summary><strong>Orthonormale komplexe Schwingungen</strong> \[e_n(t)=\frac1{\sqrt T}e^{j(2\pi/T)nt}\]</summary>
+<ol><li>Bir periyot boyunca \([-T/2,T/2]\) aralığında değerlendir.</li><li>Aynı indeks için iç çarpım 1, farklı indeksler için 0.</li></ol></details>
+<details class="fx" id="f-l1" data-konu="l1"><summary><strong>\(L^1\)-Norm</strong> \[\|x\|_1=\int_I|x(t)|\,dt\]</summary>
+<ol><li>Sinyalin mutlak değerini al.</li><li>İntegral sonluysa \(x\in L^1(I)\).</li></ol></details>
+<details class="fx" id="f-linfty" data-konu="linfty"><summary><strong>\(L^\infty\)-Norm</strong> \[\|x\|_\infty=\operatorname{ess\,sup}_{t\in I}|x(t)|\]</summary>
+<ol><li>Mutlak değere bak, ölçüsü sıfır olan aykırı değerleri dikkate alma.</li><li>En küçük esas üst sınırı bul. Sonluysa \(x\in L^\infty(I)\).</li></ol></details>
+<details class="fx" id="f-leistung" data-konu="leistung"><summary><strong>Leistung</strong> \[P=\lim_{T\to\infty}\frac1{2T}\int_{-T}^T|x(t)|^2\,dt\]</summary>
+<ol><li>Simetrik aralıkta enerjiyi bul.</li><li>Aralığın uzunluğuna (\(2T\)) böl ve limiti al.</li><li>\(0&lt;P&lt;\infty\) ise Leistungssignal, \(P=0\) ise bu sınıfa ait değil.</li></ol></details>
+</div>
+</section>
+</main>
+<script type="module">
+grafik("#g-supremum",{
+  aciklama:"Tanh mutlak değeri ve supremum 1",x:[-5,5],y:[0,1.15],xAd:"t",
+  egriler:[{ad:"|tanh(t)|",f:t=>Math.abs(Math.tanh(t))},{ad:"Supremum = 1",f:t=>1}],
+  not:()=>"Sinyal 1'e yaklaşır; hiçbir sonlu t değerinde 1 olmaz."
+})
+</script>
+
+</body>
+</html>

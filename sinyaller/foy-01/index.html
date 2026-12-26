@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Föy</title>
+<title>Zeitkontinuierliche Signale · Sinyaller ve Sistemler</title>
 <link rel="stylesheet" href="../../site/katex/katex.min.css">
 <link rel="stylesheet" href="../../site/tema.css">
 <link rel="stylesheet" href="../../site/site.css">
@@ -20,24 +20,195 @@
 <body>
 <main>
 
-<!-- Başlık, dizin, tekrar takvimi ve bölüm düğmeleri kendiliğinden eklenir.
-     Formül, test ve grafik örnekleri: sablon/ornek/index.html -->
-
 <section id="basla" data-nav="Kavram haritası">
+<p class="intro">Zeitkontinuierliche Signale: Sinyalin ne olduğunu, temel sinyal biçimlerini, kompleks sayılarla gösterimini ve zaman eksenindeki işlemleri öğreniyoruz.</p>
+<div class="flow">
+  <h3>Kavram haritası</h3>
+  <p><a href="#konu-1"><strong>Signale</strong> → Tanım kümesi ve sinyal türleri</a></p>
+  <p><a href="#prototip"><strong>Prototypische Signale</strong> → Birim basamak, dikdörtgen, üçgen, harmonik salınım</a></p>
+  <p><a href="#kompleks"><strong>Komplexe Zahlen</strong> → Euler, polar gösterim, eşlenik</a></p>
+  <p><a href="#exponential"><strong>Exponentialsignale</strong> → Büyüyen, azalan ve kompleks salınımlar</a></p>
+  <p><a href="#eigenschaften"><strong>Eigenschaften</strong> → Çift, tek ve periyodik sinyaller</a></p>
+  <p><a href="#operationen"><strong>Operationen</strong> → Kaydırma, ters çevirme, ölçekleme</a></p>
+</div>
+<p class="tiny">Vorlesung 1 (Folie 9–21) · Übung 1 için temel konular.</p>
 </section>
 
-<section id="konu-1">
-<h2>Konu 1</h2>
+<section id="konu-1" data-nav="Signale">
+<h2>Sinyal tanımı · Signale</h2>
+<p>Sinyal, zamanla değişen bir büyüklüğü matematiksel olarak ifade eden fonksiyondur. Örneğin gerilim veya sıcaklık bir sinyalle gösterilebilir.</p>
+<div class="formula">\[ \begin{aligned}
+x:\mathbb R&\to\mathbb C &&\text{(zeitkontinuierlich)}\\
+x:\mathbb Z&\to\mathbb C &&\text{(zeitdiskret)}
+\end{aligned} \]</div>
+<p><strong>Temel fark:</strong> Sinyallerin alabileceği değerler değil, tanım kümeleri farklıdır. Sürekli zamanda her reel \(t\) için; ayrık zamanda yalnızca tam sayı \(n\) indekslerinde tanımlanır. \(x\) bütün sinyali, \(x(t)\) ise bağlama göre bütün sinyali veya t anındaki değerini gösterir.</p>
+</section>
+
+<section id="prototip" data-nav="Prototypische Signale">
+<h2>Temel sinyaller · Prototypische Signale</h2>
+<h3>Birim basamak, dikdörtgen ve üçgen</h3>
+<p>Einheitssprung \(\theta(t)\), t = 0'dan itibaren 1 değerini alır. Dikdörtgen ve üçgen sinyallerinin genişliği \(2T\)'dir (\(T&gt;0\)).</p>
+<div class="formula">\[\begin{aligned}
+\theta(t)&=\begin{cases}1&t\ge 0\\0&t&lt;0\end{cases}\\[6pt]
+r_T(t)&=\begin{cases}1&|t|\le T\\0&\text{sonst}\end{cases}\\[6pt]
+d_T(t)&=\begin{cases}1-\frac{|t|}{T}&|t|\le T\\0&\text{sonst}\end{cases}
+\end{aligned}\]</div>
+<div id="g-prototip"></div>
+<h3>Harmonik salınım · Harmonische Schwingung</h3>
+<div class="formula">\[x(t)=A\sin(\omega t+\varphi),\qquad \omega=2\pi f\]</div>
+<ul>
+<li>\(A\ge0\): Amplitude, genlik.</li>
+<li>\(\omega\): Kreisfrequenz, açısal frekans (rad/s).</li>
+<li>\(\varphi\): Phase, faz (radyan).</li>
+<li>\(f\): Frekans (Hz); standart pozitif frekans için \(\omega=2\pi f\).</li>
+</ul>
+<p>Genlik sinyalin yüksekliğini, frekans salınımların sıklığını, faz ise sinyalin yatay konumunu değiştirir. \(\omega\ne0\) ve \(A&gt;0\) ise temel periyot \(P_0=2\pi/|\omega|\)'dır.</p>
+<div id="g-sinus"></div>
+<div class="flow"><strong>Fazı zaman kaydırması olarak yazma</strong>
+<p>\(A\sin(\omega t+\varphi)=A\sin(\omega(t-t_0))\) olduğunda \(t_0=-\varphi/\omega\) olur (\(\omega\ne0\)). Örneğin \(\varphi=\pi/2\), \(\omega=2\pi\) ise \(t_0=-1/4\) saniye: sinyal sola kayar.</p>
+</div>
+</section>
+
+<section id="kompleks" data-nav="Komplexe Zahlen">
+<h2>Kompleks sayılar · Komplexe Zahlen</h2>
+<p>\(a=\sigma+j\omega\) için \(\sigma=\operatorname{Re}(a)\), \(\omega=\operatorname{Im}(a)\) ve \(j^2=-1\).</p>
+<h3>Eulersche Formel ve Polardarstellung</h3>
+<div class="formula">\[e^{j\alpha}=\cos\alpha+j\sin\alpha\]\[a=|a|e^{j\angle a},\qquad |a|=\sqrt{\sigma^2+\omega^2}\]</div>
+<p>\(|a|\) orijine uzaklık, \(\angle a\) ise kompleks düzlemdeki açıdır. Fazın bölgesini (Quadrant) doğru belirlemek gerekir. Faz, \(2\pi\)'nin tam sayı katları kadar değişebilir; sıfır sayısının fazı tanımlı değildir.</p>
+<h3>Kompleks eşlenik · Konjugation</h3>
+<div class="formula">\[ a^*=\sigma-j\omega=|a|e^{-j\angle a}\]\[aa^*=|a|^2\]\[\operatorname{Re}(a)=\frac{a+a^*}{2},\qquad
+\operatorname{Im}(a)=\frac{a-a^*}{2j}\]</div>
+<p>Eşlenik, kompleks sayının sanal kısmının işaretini değiştirir; geometrik olarak reel eksene göre yansıtır.</p>
+<div class="flow"><strong>Örnek</strong><p>\(a=3+4j\) için \(a^*=3-4j\), \(|a|=5\) ve \(aa^*=25\).</p></div>
+</section>
+
+<section id="exponential" data-nav="Exponentialsignale">
+<h2>Kompleks üstel sinyaller · Exponentialsignale</h2>
+<p>\(A&gt;0\), \(a=\sigma+j\omega\) olmak üzere Euler formülüyle:</p>
+<div class="formula">\[x(t)=Ae^{at}=Ae^{\sigma t}\bigl(\cos(\omega t)+j\sin(\omega t)\bigr)\]</div>
+<ul>
+<li>\(a=\sigma\) reel ise \(x(t)=Ae^{\sigma t}\): \(\sigma&gt;0\) için büyüyen, \(\sigma&lt;0\) için azalan üstel fonksiyon.</li>
+<li>\(a=j\omega\) saf sanal ise \(x(t)=Ae^{j\omega t}\): reel ve sanal bileşenleri kosinüs ve sinüs olan kompleks salınım.</li>
+</ul>
+<p>Reel kısım \(\sigma\) genlik değişimini, sanal kısım \(\omega\) salınımı belirler.</p>
+</section>
+
+<section id="eigenschaften" data-nav="Eigenschaften">
+<h2>Sinyal özellikleri · Eigenschaften</h2>
+<h3>Çift ve tek · Gerade und ungerade</h3>
+<div class="formula">\[\begin{aligned}
+\text{gerade:}\quad x(-t)&=x(t)\\
+\text{ungerade:}\quad x(-t)&=-x(t)
+\end{aligned}\]</div>
+<p>Çift sinyal y eksenine göre simetrik, tek sinyal orijine göre simetriktir. Örneğin kosinüs çift, sinüs tek sinyaldir.</p>
+<p>Her sinyal çift ve tek bileşenlerinin toplamına ayrılabilir:</p>
+<div class="formula">\[x(t)=\underbrace{\frac{x(t)+x(-t)}2}_{x_g(t)}+\underbrace{\frac{x(t)-x(-t)}2}_{x_u(t)}\]</div>
+<h3>Periyodik sinyaller · Periodische Signale</h3>
+<div class="formula">\[x(t+P)=x(t)\quad\forall t\in\mathbb R,\quad P&gt;0\]</div>
+<p>Sinyal zamanı \(P\) kadar ilerlettiğimizde bütün t değerlerinde kendini tekrar ediyorsa periyodiktir.</p>
+<p><strong>Fundamentalperiode:</strong> Sinyalin kendisini tekrar ettiği en küçük pozitif zaman aralığıdır. Örneğin 2 saniyede tekrarlayan bir sinyalin 4 ve 6 saniye de periyodudur; temel periyot 2 saniyedir (2 saniyeden küçük bir periyot yoksa). Sabit sinyaller için her pozitif P bir periyot olduğundan föyde temel periyot 0 kabul edilir.</p>
+</section>
+
+<section id="operationen" data-nav="Operationen">
+<h2>Zaman eksenindeki işlemler · Operationen</h2>
+<div class="formula">\[\begin{aligned}
+y(t)&=x(t-t_0)&&\text{Zeitverschiebung}\\
+y(t)&=x(-t)&&\text{Zeitumkehr}\\
+y(t)&=x(at),\quad a&gt;0&&\text{Zeitstreckung / -stauchung}
+\end{aligned}\]</div>
+<ul>
+<li>\(x(t-t_0)\): \(t_0&gt;0\) için sağa, \(t_0&lt;0\) için sola kaydırma.</li>
+<li>\(x(-t)\): Zaman eksenini tersine çevirir; y eksenine göre ayna görüntüsü.</li>
+<li>\(x(at)\): \(0&lt;a&lt;1\) için zaman ekseninde genişletme, \(a&gt;1\) için sıkıştırma. Genişlik \(1/a\) ile ölçeklenir.</li>
+</ul>
+<div id="g-zeit"></div>
+<div class="flow"><strong>Örnek</strong><p>\(r_1(2t)\) sinyali \(|2t|\le1\), yani \(|t|\le1/2\) aralığında 1'dir. Başlangıçtaki genişlik 2 iken yeni genişlik 1 olur.</p></div>
 </section>
 
 <section id="test">
 <h2>Kendini dene</h2>
+<ol class="sorular">
+<li>Zeitdiskretes Signal hangi tanım kümesine sahiptir?
+<ul><li>\(\mathbb R\)</li><li class="dogru">\(\mathbb Z\)</li><li>\(\mathbb C\)</li></ul>
+<p>Ayrık zaman tam sayı indeksleriyle ifade edilir; değer kümesi kompleks olabilir.</p></li>
+<li>\(r_2(t)\) sinyalinin genişliği nedir?
+<ul><li>2</li><li class="dogru">4</li><li>8</li></ul>
+<p>Dikdörtgen sinyali \([-T,T]\) aralığında 1'dir.</p></li>
+<li>\(a=3-4j\) için \(aa^*\) kaçtır?
+<ul><li>5</li><li class="dogru">25</li><li>\(-7\)</li></ul>
+<p>\(aa^*=|a|^2=3^2+4^2=25\).</p></li>
+<li>\(A\sin(4\pi t)\), \(A&gt;0\), sinyalinin temel periyodu nedir?
+<ul><li>2 s</li><li>4 s</li><li class="dogru">0,5 s</li></ul>
+<p>\(P_0=2\pi/(4\pi)=1/2\).</p></li>
+<li>\(x(-t)=-x(t)\) koşulunu sağlayan bir sinyalin özelliği nedir?
+<ul><li>Gerade</li><li class="dogru">Ungerade</li><li>Her zaman periyodik</li></ul>
+<p>Tek sinyalin tanımıdır.</p></li>
+<li>\(x(t-3)\) neyi ifade eder?
+<ul><li>Sola 3 birim kaydırma</li><li class="dogru">Sağa 3 birim kaydırma</li><li>3 kat sıkıştırma</li></ul>
+<p>t₀ pozitif olduğunda sinyal t ekseninde sağa kayar.</p></li>
+<li>Hangi dönüşüm bir sinyali zaman ekseninde 2 kat genişletir?
+<ul><li>\(x(2t)\)</li><li class="dogru">\(x(t/2)\)</li><li>\(2x(t)\)</li></ul>
+<p>\(a=1/2\) olduğunda genişlik \(1/a=2\) ile çarpılır.</p></li>
+</ol>
 </section>
 
 <section id="formuller">
 <h2>Formüller</h2>
+<div class="fxgroup"><h3>Temel sinyaller ve harmonik salınım</h3>
+<details class="fx" id="f-prototip" data-konu="prototip"><summary><strong>Einheitssprung, Rechteck, Dreieck</strong> \[\theta(t)=\begin{cases}1&t\ge0\\0&t&lt;0\end{cases}\]</summary>
+<ol><li>\(r_T(t)=1\) yalnızca \(|t|\le T\) aralığında; diğer yerlerde 0.</li><li>\(d_T(t)=1-|t|/T\) yalnızca \(|t|\le T\) aralığında; diğer yerlerde 0.</li><li>İkisi de \(2T\) genişliğindedir.</li></ol></details>
+<details class="fx" id="f-harmonik" data-konu="prototip"><summary><strong>Harmonische Schwingung</strong> \[A\sin(\omega t+\varphi)\]</summary>
+<ol><li>\(\omega=2\pi f\).</li><li>\(P_0=2\pi/|\omega|\) (sıfır olmayan genlik ve frekans).</li><li>\(t_0=-\varphi/\omega\) ile fazı zaman kaydırmasına dönüştür.</li></ol></details>
+</div>
+<div class="fxgroup"><h3>Kompleks sayılar</h3>
+<details class="fx" id="f-kompleks" data-konu="kompleks"><summary><strong>Euler, Betrag, Konjugation</strong> \[e^{j\alpha}=\cos\alpha+j\sin\alpha\]</summary>
+<ol><li>\(a=\sigma+j\omega\), \(|a|=\sqrt{\sigma^2+\omega^2}\).</li><li>\(a=|a|e^{j\angle a}\), \(a^*=\sigma-j\omega\).</li><li>\(aa^*=|a|^2\), \(\operatorname{Re}(a)=(a+a^*)/2\), \(\operatorname{Im}(a)=(a-a^*)/(2j)\).</li></ol></details>
+<details class="fx" id="f-exponential" data-konu="exponential"><summary><strong>Komplexes Exponentialsignal</strong> \[Ae^{(\sigma+j\omega)t}\]</summary>
+<ol><li>Ayır: \(Ae^{\sigma t}e^{j\omega t}\).</li><li>Euler: \(Ae^{\sigma t}(\cos\omega t+j\sin\omega t)\).</li></ol></details>
+</div>
+<div class="fxgroup"><h3>Sinyal özellikleri ve işlemler</h3>
+<details class="fx" id="f-gerade" data-konu="eigenschaften"><summary><strong>Gerade und ungerade Zerlegung</strong> \[x(t)=x_g(t)+x_u(t)\]</summary>
+<ol><li>\(x_g(t)=(x(t)+x(-t))/2\).</li><li>\(x_u(t)=(x(t)-x(-t))/2\).</li></ol></details>
+<details class="fx" id="f-periode" data-konu="eigenschaften"><summary><strong>Periode</strong> \[x(t+P)=x(t)\]</summary>
+<ol><li>Bütün t değerlerinde eşitliği kontrol et.</li><li>En küçük pozitif P'yi belirle.</li></ol></details>
+<details class="fx" id="f-operationen" data-konu="operationen"><summary><strong>Zeitoperationen</strong> \[x(t-t_0),\quad x(-t),\quad x(at)\]</summary>
+<ol><li>Kaydırma: \(t_0&gt;0\) sağa, \(t_0&lt;0\) sola.</li><li>Ters çevirme: zaman işaretini değiştir.</li><li>Ölçekleme: \(a&gt;1\) sıkıştırır; \(0&lt;a&lt;1\) genişletir.</li></ol></details>
+</div>
 </section>
 
 </main>
+<script type="module">
+grafik("#g-prototip",{
+  aciklama:"Birim basamak, dikdörtgen ve üçgen sinyalleri",x:[-3,3],y:[-0.1,1.15],xAd:"t",
+  kaydirici:{T:{ad:"T",min:0.5,max:2.5,adim:0.25,deger:1}},
+  egriler:[
+    {ad:"θ(t)",f:t=>t>=0?1:0},
+    {ad:"r_T(t)",f:(t,p)=>Math.abs(t)<=p.T?1:0},
+    {ad:"d_T(t)",f:(t,p)=>Math.max(1-Math.abs(t)/p.T,0)}
+  ],
+  not:p=>"Dikdörtgen ve üçgenin genişliği 2T = "+(2*p.T).toLocaleString("tr-TR")+"."
+})
+grafik("#g-sinus",{
+  aciklama:"Genlik, frekans ve faz ile harmonik salınım",x:[-2,2],y:[-3.3,3.3],xAd:"t",
+  kaydirici:{
+    A:{ad:"Genlik A",min:0.5,max:3,adim:0.5,deger:1.5},
+    f:{ad:"Frekans f (Hz)",min:0.25,max:2,adim:0.25,deger:0.5},
+    phi:{ad:"Faz φ (rad)",min:-3,max:3,adim:0.25,deger:0}
+  },
+  egriler:[{ad:"x(t)",f:(t,p)=>p.A*Math.sin(2*Math.PI*p.f*t+p.phi)}],
+  not:p=>"Temel periyot = "+(1/p.f).toLocaleString("tr-TR",{maximumFractionDigits:3})+" s."
+})
+const ucgen=t=>Math.max(1-Math.abs(t),0)
+grafik("#g-zeit",{
+  aciklama:"Zaman kaydırma ve ölçekleme",x:[-4,4],y:[-0.1,1.2],xAd:"t",
+  kaydirici:{
+    t0:{ad:"Zaman kaydırması t₀",min:-2,max:2,adim:0.25,deger:1},
+    a:{ad:"Zaman ölçeği a",min:0.5,max:2,adim:0.25,deger:1.5}
+  },
+  egriler:[{ad:"x(t)",f:ucgen},{ad:"x(t−t₀)",f:(t,p)=>ucgen(t-p.t0)},{ad:"x(at)",f:(t,p)=>ucgen(p.a*t)}],
+  not:p=>"Ölçeklenen üçgenin genişliği = "+(2/p.a).toLocaleString("tr-TR",{maximumFractionDigits:3})+"."
+})
+</script>
+
 </body>
 </html>
