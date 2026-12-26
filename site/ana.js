@@ -12,7 +12,7 @@
       <div class="ders-bas">${Site.simge(d.simge, 38)}<h2 id="d-${d.id}">${kacis(d.ad)}</h2><p lang="de">${kacis(d.almanca)}</p></div>
       <div>${hepsi.filter(f => f.ders===d).map(f => `<a class="foy" href="${kacis(f.url)}">
         <span class="foy-ad"><strong>${f.ad}</strong>${f.baslik?`<span>${kacis(f.baslik)}</span>`:""}</span>
-        <small>${Site.adim(f.n)}</small>${Site.cubuk(f.n)}<b data-tone="${f.tone}">${f.note}</b></a>`).join("") || '<p class="tiny">Henüz föy yok.</p>'}</div>
+        <small>${Site.adim(f.n)}</small>${Site.cubuk(f.n)}<b data-tone="${f.tone}">${f.note}</b></a>`).join("") || '<p class="tiny">Henüz föy yok.</p>'}${d.calismaPlani ? `<a class="foy" href="${kacis(Site.kok+d.calismaPlani)}"><span class="foy-ad"><strong>Vorlesung–Übung eşleştirmesi</strong><span>15 Vorlesung · 10 Übung</span></span><span aria-hidden="true">→</span></a>` : ""}</div>
     </section>`).join("")
     const gelen = hepsi.filter(f => f.due).sort((a,b) => a.due.localeCompare(b.due))
     sira.innerHTML = '<h2>Sıradaki tekrarlar</h2>'+(gelen.length

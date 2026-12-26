@@ -8,6 +8,7 @@ const DERSLER = [
     ad: "Sinyaller ve Sistemler",
     almanca: "Signale und Systeme",
     renk: "yesil",
+    calismaPlani: "sinyaller/calisma-plani/index.html",
     simge: "M2 18H38M2 18Q8 -4 14 18T26 18T38 18",
     foyler: [
       {no: 1, baslik: ""},
