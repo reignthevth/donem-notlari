@@ -1,5 +1,8 @@
 // Bölüm sırası birleşik föylerin konu akışına göre düzenlendi.
 ;(() => {
+  const tablo = document.getElementById("hm3-eslestirme")
+  if (tablo) tablo.innerHTML = Site.eslestirme(DERSLER.find(d => d.id === "matematik-3"), true)
+
   const yt = (id, ad) => [id, ad, "https://www.youtube.com/watch?v="+id]
   const ders = (n, id, ad) => yt(id, "Chasnov "+n+" · "+ad)
   const buders = (path, ad) => ["bu-"+path, "BUders · "+ad, "https://www.buders.com/altsayfa/"+path+".html"]

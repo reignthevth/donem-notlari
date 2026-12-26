@@ -3,7 +3,7 @@
 // renk: yesil, mavi veya mor. simge: 40×36 alanda çizilen SVG yolu.
 // foyler: {no: 2, baslik: "Kısa başlık"} → <id>/foy-02/ sayfasını açar.
 // Liste güncellendiğinde bu sürümü ve HTML sayfalarındaki ?v= değerlerini güncelle.
-const DERSLER_SURUMU = "20261226-3"
+const DERSLER_SURUMU = "20261226-4"
 const DERSLER = [
   {
     id: "sinyaller",
@@ -42,6 +42,15 @@ const DERSLER = [
   },
   {
     id: "matematik-3",
+    calismaPlani: [
+      {no: 1, vl: "1–3"},
+      {no: 2, vl: "2–4"},
+      {no: 3, vl: "5–7"},
+      {no: 4, vl: "5–8"},
+      {no: 5, vl: "9, 11"},
+      {no: 6, vl: "9–12"},
+      {no: 7, vl: "2–13"},
+    ],
     ad: "Yüksek Matematik 3",
     almanca: "Höhere Mathematik 3",
     renk: "mor",

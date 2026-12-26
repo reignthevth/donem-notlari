@@ -1,7 +1,7 @@
 // Ana sayfa ve föylerin paylaştığı adresler, kayıt anahtarları ve küçük yardımcılar.
 const Site = (() => {
   const kok = new URL("..", document.currentScript.src).href
-  const surum = typeof DERSLER_SURUMU === "string" ? DERSLER_SURUMU : "20261226-3"
+  const surum = typeof DERSLER_SURUMU === "string" ? DERSLER_SURUMU : "20261226-4"
   const yerel = new URL(kok).protocol === "file:"
   // Yayında klasör adresini kullan; sürüm parametresi önbellekteki eski föyü engeller.
   const sayfa = klasor => `${kok}${klasor ? klasor+"/" : ""}${yerel ? "index.html" : "?v="+encodeURIComponent(surum)}`
