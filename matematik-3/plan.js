@@ -1,7 +1,22 @@
 // Bölüm sırası birleşik föylerin konu akışına göre düzenlendi.
 ;(() => {
   const tablo = document.getElementById("hm3-eslestirme")
-  if (tablo) tablo.innerHTML = Site.eslestirme(DERSLER.find(d => d.id === "matematik-3"), true)
+  const hm3 = DERSLER.find(d => d.id === "matematik-3")
+  if (tablo) tablo.innerHTML = Site.eslestirme(hm3)
+
+  // Tablodaki aralık ve tekil dersleri aynı sıraya dönüştür (ör. 9, 11).
+  const alistirmalar = (hm3.calismaPlani || []).map(({no, vl}) => {
+    const gerekli = vl.split(",").flatMap(parca => {
+      const [ilk, son = ilk] = parca.trim().split(/[–-]/).map(Number)
+      return Array.from({length:son-ilk+1}, (_,i)=>ilk+i)
+    })
+    return {no, gerekli, sira:Math.max(...gerekli)}
+  })
+  const alistirmaSatiri = sira => alistirmalar.filter(a=>a.sira===sira).map(({no})=>
+    `<label class="hm-alistirma" id="ubung-${no}">
+      <input type="checkbox" value="ubung-${no}" aria-label="Übung ${no} tamamlandı">
+      <strong>Übung ${no}</strong><span></span>
+    </label>`).join("")
 
   const yt = (id, ad) => [id, ad, "https://www.youtube.com/watch?v="+id]
   const ders = (n, id, ad) => yt(id, "Chasnov "+n+" · "+ad)
@@ -68,7 +83,7 @@
         ${plan.map((d,i)=>`<details class="hm-v" id="v${i+1}">
           <summary><span>V${i+1}</span>${d.ad}<output></output></summary>
           <div class="hm-ic"><p>${d.hedef}</p>${d.not?`<p><b>Föy notu</b> · ${d.not}</p>`:""}
-          ${Object.keys(gruplar).map(k=>grup(d,k)).join("")}</div></details>`).join("")}`
+          ${Object.keys(gruplar).map(k=>grup(d,k)).join("")}</div></details>${alistirmaSatiri(i+1)}`).join("")}`
       const kutular = [...this.querySelectorAll("input")]
       const say = () => {
         const n = kutular.filter(k=>k.checked).length
@@ -76,8 +91,19 @@
         bar.max = kutular.length
         bar.value = n
         this.querySelector(".hm-toplam").textContent = n+" / "+kutular.length+" çalışma tamamlandı"
+        const biten = new Set()
         for(const v of this.querySelectorAll(".hm-v")){
-          v.querySelector("output").textContent = v.querySelectorAll(":checked").length+"/"+v.querySelectorAll("input").length
+          const toplam = v.querySelectorAll("input").length
+          const izlenen = v.querySelectorAll(":checked").length
+          v.querySelector("output").textContent = izlenen+"/"+toplam
+          if(toplam && izlenen===toplam) biten.add(Number(v.id.slice(1)))
+        }
+        for(const {no,gerekli,sira} of alistirmalar){
+          const satir = this.querySelector("#ubung-"+no)
+          const hazir = gerekli.every(v=>biten.has(v))
+          const bitti = satir.querySelector("input").checked
+          satir.classList.toggle("hazir",hazir && !bitti)
+          satir.querySelector("span").textContent = bitti ? "Çözüldü" : hazir ? "Çözmeye hazır" : "V"+sira+" sonrası"
         }
       }
       const uyari = () => this.querySelector("small").textContent = "Tarayıcı kayda izin vermiyor. İşaretlerin sayfa kapanınca silinebilir."

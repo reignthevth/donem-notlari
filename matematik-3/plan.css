@@ -23,3 +23,7 @@ hm3-plan .hm-satir a{padding:10px 0;flex:1;color:var(--ink);text-decoration:unde
 hm3-plan .hm-satir a:hover{color:var(--accent)}
 hm3-plan .hm-satir a:after{content:" ↗";color:var(--accent)}
 hm3-plan .hm-satir:has(:checked) a{color:var(--muted-foreground)}
+hm3-plan .hm-alistirma{display:flex;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer;padding:12px;margin:8px 0 16px;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:5px;background:var(--bg)}
+hm3-plan .hm-alistirma span{margin-left:auto;font-size:13px;color:var(--muted-foreground)}
+hm3-plan .hm-alistirma.hazir{background:var(--tint);border-color:var(--accent)}
+hm3-plan .hm-alistirma.hazir span,hm3-plan .hm-alistirma:has(:checked) span{color:var(--accent);font-weight:600}
