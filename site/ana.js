@@ -4,7 +4,9 @@
   const liste = document.getElementById("dersler"), sira = document.getElementById("sira")
   const gun = new Intl.DateTimeFormat("tr-TR",{day:"numeric",month:"long",timeZone:"UTC"})
   let gorulen
-  document.getElementById("marka").innerHTML = Site.marka
+  const marka = document.getElementById("marka")
+  marka.innerHTML = Site.marka
+  marka.href = Site.anaSayfa || Site.kok+"index.html"
   function ciz() {
     gorulen = P.today()
     const hepsi = Site.katalog.map(Site.durum)

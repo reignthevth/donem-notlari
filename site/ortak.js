@@ -1,6 +1,11 @@
 // Ana sayfa ve föylerin paylaştığı adresler, kayıt anahtarları ve küçük yardımcılar.
 const Site = (() => {
   const kok = new URL("..", document.currentScript.src).href
+  const surum = typeof DERSLER_SURUMU === "string" ? DERSLER_SURUMU : "20261226-3"
+  const yerel = new URL(kok).protocol === "file:"
+  // Yayında klasör adresini kullan; sürüm parametresi önbellekteki eski föyü engeller.
+  const sayfa = klasor => `${kok}${klasor ? klasor+"/" : ""}${yerel ? "index.html" : "?v="+encodeURIComponent(surum)}`
+  const anaSayfa = sayfa("")
   const iki = n => String(n).padStart(2, "0")
   const kacis = s => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll('"',"&quot;")
   // Dersin genel çalışma planını, sayfa değiştirmeden açılabilen bir tablo olarak göster.
@@ -19,7 +24,7 @@ const Site = (() => {
     ders, no: foy.no, id: ders.id+"/"+foy.no,
     ad: "Föy "+foy.no,
     baslik: foy.baslik || "",
-    url: `${kok}${ders.id}/foy-${iki(foy.no)}/index.html`
+    url: sayfa(`${ders.id}/foy-${iki(foy.no)}`)
   })))
   // Ders ve föy numarası klasör adından okunur. Sayfanın içine kimlik yazmak gerekmez.
   const yol = decodeURI(location.pathname).match(/\/([^/]+)\/foy-(\d+)\/(?:index\.html)?$/)
@@ -40,5 +45,5 @@ const Site = (() => {
   const adim = n => n>6 ? "6/6 +"+(n-6) : n+"/6"
   const simge = (d, en=30) => `<svg class="simge" viewBox="0 0 40 36" width="${en}" height="${en*.9}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
   const marka = simge("M4 10L20 3L36 10L20 17ZM4 18L20 25L36 18M4 26L20 33L36 26", 32)+"<span>Dönem Notları</span>"
-  return {kok, iki, kacis, eslestirme, katalog, simdi, listedeYok:!!yol&&!simdi, tekrarOneki, tekrarAnahtari, bolumAnahtari, durum, cubuk, adim, simge, marka}
+  return {kok, anaSayfa, iki, kacis, eslestirme, katalog, simdi, listedeYok:!!yol&&!simdi, tekrarOneki, tekrarAnahtari, bolumAnahtari, durum, cubuk, adim, simge, marka}
 })()

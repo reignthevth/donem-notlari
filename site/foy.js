@@ -17,7 +17,7 @@
   const secenekler = Site.katalog.map(f =>
     `<option value="${kacis(f.url)}"${f===simdi?" selected":""}>${kacis(f.ders.ad+" · "+f.ad+(f.baslik?" · "+f.baslik:""))}</option>`).join("")
   document.body.prepend(yeni(`<header><div>
-    <a class="brand" href="${kok}index.html" aria-label="Dönem Notları, ana sayfa">${Site.marka}</a>
+    <a class="brand" href="${kacis(Site.anaSayfa || kok+"index.html")}" aria-label="Dönem Notları, ana sayfa">${Site.marka}</a>
     <select id="switch" aria-label="Ders ve föy seç">${simdi?"":'<option value="">Föy seç</option>'}${secenekler}</select>
     <button id="menu" aria-expanded="false" aria-controls="nav">Dizin</button>
     <input id="find" type="search" placeholder="Konu ara" aria-label="Föyde bir terim ara"></div>

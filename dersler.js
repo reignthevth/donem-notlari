@@ -1,7 +1,9 @@
 // Sitedeki ders ve föy listesi. Yeni föy eklerken değiştirilen tek dosya budur.
 // id: klasör adı. Kayıtlar bu ada bağlıdır, sonradan değiştirme.
 // renk: yesil, mavi veya mor. simge: 40×36 alanda çizilen SVG yolu.
-// foyler: {no: 2, baslik: "Kısa başlık"} → <id>/foy-02/index.html sayfasını açar.
+// foyler: {no: 2, baslik: "Kısa başlık"} → <id>/foy-02/ sayfasını açar.
+// Liste güncellendiğinde bu sürümü ve HTML sayfalarındaki ?v= değerlerini güncelle.
+const DERSLER_SURUMU = "20261226-3"
 const DERSLER = [
   {
     id: "sinyaller",

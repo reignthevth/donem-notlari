@@ -13,6 +13,8 @@ Sinyaller ve Sistemler, Olasılık Teorisi ve Yüksek Matematik 3 için tek bir 
 1. `sablon/foy/` klasörünü dersin altına kopyala. Örneğin `olasilik/foy-02/`.
 2. `dersler.js` içinde o dersin `foyler` listesine satır ekle: `{no: 2, baslik: "Kısa başlık"},`
 
+3. Yeni yayın için `dersler.js` içindeki `DERSLER_SURUMU` değerini ve güncel HTML sayfalarındaki `dersler.js`, `ortak.js`, `ana.js` ve `foy.js` sürüm parametrelerini değiştir. Böylece eski ders listesi veya föy sayfası tarayıcı önbelleğinde kalmaz.
+
 Föy numarası klasör adından okunur. Dizin, bölüm numaraları, tekrar takvimi ve ilerleme kaydı kendiliğinden oluşur.
 
 ## Not yazmak
