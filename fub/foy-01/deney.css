@@ -1,0 +1,22 @@
+.deney{
+  --a:var(--seri-1);--b:var(--seri-2);--line:var(--border);
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;font-size:1rem
+}
+.deney,.deney .stack{display:grid;min-width:0;gap:.72rem;grid-template-columns:minmax(0,1fr)}
+.deney .row{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.deney .params{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:1rem}
+.deney label{display:grid;min-width:0;gap:.25rem}
+.deney .read{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.45em}
+.deney .ans{display:grid;gap:.48rem}
+.deney .s{color:var(--muted-foreground)}
+.deney svg.scene{display:block;width:100%;overflow:hidden;font-size:14px}
+.deney .scene text{fill:currentColor;font:inherit}
+.deney button{min-height:44px}
+.deney [data-f=note]{color:var(--accent);min-height:1.4em}
+.deney [data-f=choices] button{text-align:left;font-size:1rem}
+.deney [data-f=question]{font-size:18px}
+.deney [data-f=next]{color:var(--bg);background:var(--accent)}
+.tex{margin:var(--pad)}
+.tex summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
+.tex pre{font:14px/1.65 var(--mono);background:var(--paper);padding:14px;overflow:auto}
+@media print{.tex,.params{display:none}}

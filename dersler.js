@@ -1,9 +1,9 @@
 // Sitedeki ders ve föy listesi. Yeni föy eklerken değiştirilen tek dosya budur.
 // id: klasör adı. Kayıtlar bu ada bağlıdır, sonradan değiştirme.
-// renk: yesil, mavi veya mor. simge: 40×36 alanda çizilen SVG yolu.
+// renk: yesil, mavi, mor veya bakir. simge: 40×36 alanda çizilen SVG yolu.
 // foyler: {no: 2, baslik: "Kısa başlık"} → <id>/foy-02/ sayfasını açar.
 // Liste güncellendiğinde bu sürümü ve HTML sayfalarındaki ?v= değerlerini güncelle.
-const DERSLER_SURUMU = "20261226-4"
+const DERSLER_SURUMU = "20261226-5"
 const DERSLER = [
   {
     id: "sinyaller",
@@ -57,6 +57,16 @@ const DERSLER = [
     simge: "M27 6C25 1 20 3 19 10L16 27C15 34 10 35 8 30M25 18A7 7 0 1 1 11 18A7 7 0 1 1 25 18",
     foyler: [
       {no: 1, baslik: ""},
+    ],
+  },
+  {
+    id: "fub",
+    ad: "FUB · Katı Hal Elektroniği",
+    almanca: "Festkörperelektronik und Bauelemente",
+    renk: "bakir",
+    simge: "M1 18Q10 1 19 18T37 18M1 18Q10 35 19 18T37 18M1 18H37",
+    foyler: [
+      {no: 1, baslik: "Klasik fizikten kuantum mekaniğine"},
     ],
   },
 ]

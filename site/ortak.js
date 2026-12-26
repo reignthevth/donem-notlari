@@ -1,7 +1,7 @@
 // Ana sayfa ve föylerin paylaştığı adresler, kayıt anahtarları ve küçük yardımcılar.
 const Site = (() => {
   const kok = new URL("..", document.currentScript.src).href
-  const surum = typeof DERSLER_SURUMU === "string" ? DERSLER_SURUMU : "20261226-4"
+  const surum = typeof DERSLER_SURUMU === "string" ? DERSLER_SURUMU : "20261226-5"
   const yerel = new URL(kok).protocol === "file:"
   // Yayında klasör adresini kullan; sürüm parametresi önbellekteki eski föyü engeller.
   const sayfa = klasor => `${kok}${klasor ? klasor+"/" : ""}${yerel ? "index.html" : "?v="+encodeURIComponent(surum)}`
@@ -33,6 +33,27 @@ const Site = (() => {
   const tekrarOneki = "donem-notlari:tekrar:v1:"
   const tekrarAnahtari = id => tekrarOneki+id
   const bolumAnahtari = id => "donem-notlari:bolum:v1:"+id
+  // Aynı GitHub Pages alanındaki eski FUB kayıtlarını bir kez kopyala.
+  // Eski sitede bölüm işaretleri sıfırdan başlayan sıra numaralarıydı.
+  function fubKayitlariniTasi() {
+    const id = "fub/1"
+    const bolumler = ["durum","belirsizlik","de-broglie","fotoelektrik","cift-yarik","schrodinger","kati-hal","test","formuller"]
+    const aktar = (hedef, kaynak, donustur) => {
+      try {
+        if (localStorage.getItem(hedef)!==null) return
+        const eski = localStorage.getItem(kaynak)
+        if (eski!==null) localStorage.setItem(hedef, JSON.stringify(donustur(eski)))
+      } catch { /* Bozuk kayıt veya erişim engeli diğer dersleri etkilemesin. */ }
+    }
+    aktar(tekrarAnahtari(id), "fub-notlari:tekrar:v1:1", raw => TekrarPlan.read(raw))
+    aktar(bolumAnahtari(id), "fub-foy1-v1", raw => {
+      const liste = JSON.parse(raw)
+      if (!Array.isArray(liste) || !liste.every(i => Number.isInteger(i) && i>=0 && i<bolumler.length))
+        throw new Error("Geçersiz bölüm kaydı")
+      return liste.map(i => bolumler[i])
+    })
+  }
+  fubKayitlariniTasi()
   function durum(f) {
     try {
       const kayit = TekrarPlan.read(localStorage.getItem(tekrarAnahtari(f.id)))

@@ -2,6 +2,7 @@
 // No passphrases, keys, or question metadata are persisted separately.
 const enc = new TextEncoder()
 const magic = enc.encode("DNM1")
+const fubMagic = enc.encode("FUB1")
 const max = 32 * 1024 * 1024
 export const states = ["Yeni", "Tekrar et", "Çözdüm"]
 export class Notice extends Error {}
@@ -49,8 +50,10 @@ export async function seal(session,items) {
   return file
 }
 export async function unseal(secret,bytes) {
-  if(!(bytes instanceof Uint8Array)||bytes.length<50||bytes.length>max||magic.some((v,i)=>bytes[i]!==v))
-    throw new Notice("Geçerli bir Dönem Notları yedeği seç.")
+  const valid = bytes instanceof Uint8Array && bytes.length>=50 && bytes.length<=max
+  const fub = valid && fubMagic.every((v,i)=>bytes[i]===v)
+  if(!valid || (!fub && magic.some((v,i)=>bytes[i]!==v)))
+    throw new Notice("Geçerli bir .donem veya .fub yedeği seç.")
   const salt=bytes.slice(4,20),key=await derive(secret,salt)
   let items
   try{
@@ -58,10 +61,11 @@ export async function unseal(secret,bytes) {
     items=JSON.parse(new TextDecoder().decode(plain))
     if(!Array.isArray(items)||items.length>3000)throw Error()
   }catch{throw new Notice("Parola yanlış veya arşiv bozuk. Kayıtlara dokunulmadı.")}
-  return {session:{salt,key},items:items.map(question)}
+  // FUB1 dosyasının özgün başlığı doğrulandıktan sonra ders alanını ekle.
+  return {session:{salt,key}, fub, items:items.map(q=>question(fub ? {...q,course:"fub"} : q))}
 }
 export async function readBackup(file) {
-  if(!file || file.size>max) throw new Notice("En fazla 32 MB boyutunda bir .donem dosyası seç.")
+  if(!file || file.size>max) throw new Notice("En fazla 32 MB boyutunda bir .donem veya .fub dosyası seç.")
   return new Uint8Array(await file.arrayBuffer())
 }
 export function combine(current, incoming) {
@@ -73,6 +77,21 @@ export function combine(current, incoming) {
     return true
   })
   return [...additions,...current]
+}
+
+// Eski arşivde yalnızca okuma yap. Veritabanı yoksa oluşturmayı iptal et.
+export async function readFub(){
+  const db = await new Promise((ok,fail)=>{
+    const request=indexedDB.open("fub-notlari-vault-v1")
+    request.onupgradeneeded=()=>request.transaction.abort()
+    request.onerror=()=>fail(new Notice("FUB arşivi bulunamadı. Bir .fub yedeği seçebilirsin."))
+    request.onsuccess=()=>ok(request.result)
+  })
+  try {
+    const bytes=await storage(db)
+    if(!bytes)throw new Notice("Bu tarayıcıda kayıtlı bir FUB arşivi yok.")
+    return bytes
+  } finally { db.close() }
 }
 
 export function connect(){

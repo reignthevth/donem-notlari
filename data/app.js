@@ -1,4 +1,4 @@
-import {Notice, fresh, seal, unseal, readBackup, combine, question, states, connect, storage, validImage} from "./vault.js"
+import {Notice, fresh, seal, unseal, readBackup, readFub, combine, question, states, connect, storage, validImage} from "./vault.js?v=20261226-5"
 
 const $ = id=>document.getElementById(id)
 const show = (id,on)=>{$(id).hidden=!on}
@@ -10,6 +10,7 @@ const courseName=id=>DERSLER.find(d=>d.id===id)?.ad||id
 const wanted=(new URLSearchParams(location.search).get("foy")||"").split("/")
 $("course").replaceChildren(...DERSLER.map(d=>new Option(d.ad,d.id)))
 let db,bytes,session,items=[],editing=-1,photo="",restore=false,busy=false,epoch=0,idle=0
+let localFub=false, hasFub=false
 const pause=300000
 function touch(){
   if(!session)return
@@ -26,18 +27,19 @@ window.addEventListener("pagehide",()=>{lock();$("auth").reset()})
 function gate(){
   show("gate",true); show("vault",false);show("tools",false)
   const create=!bytes&&!restore
-  show("pickWrap",restore);$("pick").required=restore
+  show("pickWrap",restore&&!localFub);$("pick").required=restore&&!localFub
+  show("restoreFub",hasFub && create)
   show("repeatWrap",create);$("repeat").required=create
   show("mode",!bytes)
   $("pass").autocomplete=create?"new-password":"current-password"
   $("auth").reset()
-  const action=create?"Arşiv oluştur":restore?"Yedeği aç":"Kilidi aç"
+  const action=localFub?"FUB arşivini aktar":create?"Arşiv oluştur":restore?"Yedeği aç":"Kilidi aç"
   say("gateHeading",action);say("go",action);say("gateNotice","")
   say("mode",restore?"Yeni arşiv oluştur":"Yedekten geri yükle")
-  say("guide",create?"Başka yerde kullanmadığın, en az 12 karakterli uzun bir parola belirle. Parola unutulursa kurtarılamaz. Tarayıcı verileri silinirse yalnızca yedeğinle geri dönebilirsin.":restore?"Bu tarayıcıya şifreli yedekten kopya ekle. Yedeği oluşturduğun parolayı kullan.":"Bu tarayıcıdaki arşivinin parolasını gir. Arşiv 5 dakika işlem yapılmazsa kilitlenir.")
+  say("guide",localFub?"FUB parolanı gir. Soruların bu parolayla yeni Dönem Notları arşivine kopyalanır. Eski arşiv korunur.":create?"Başka yerde kullanmadığın, en az 12 karakterli uzun bir parola belirle. Parola unutulursa kurtarılamaz. Tarayıcı verileri silinirse yalnızca yedeğinle geri dönebilirsin.":restore?"Bu tarayıcıya şifreli yedekten kopya ekle. Yedeği oluşturduğun parolayı kullan.":"Bu tarayıcıdaki arşivinin parolasını gir. Arşiv 5 dakika işlem yapılmazsa kilitlenir.")
 }
 function lock(){
-  epoch++;session=null;items=[];idle=0;restore=false
+  epoch++;session=null;items=[];idle=0;restore=localFub=false
   for(const id of ["edit","importBox"])if($(id).open)$(id).close()
   clearEntry();$("importForm").reset();$("search").value=""
   $("items").querySelectorAll("img").forEach(img=>setImage(img,""))
@@ -46,10 +48,11 @@ function lock(){
   if(db)gate()
 }
 $("lock").onclick=lock
-$("mode").onclick=()=>{if(!busy){restore=!restore;gate()}}
+$("mode").onclick=()=>{if(!busy){localFub=false;restore=!restore;gate()}}
+$("restoreFub").onclick=()=>{if(!busy&&!bytes){restore=localFub=true;gate()}}
 function disable(value){
   busy=value
-  for(const id of ["save","go","confirmImport","add","merge","mode","backup","cancel","cancelImport","photo","removePhoto"])$(id).disabled=value
+  for(const id of ["save","go","confirmImport","add","merge","mergeFub","restoreFub","mode","backup","cancel","cancelImport","photo","removePhoto"])$(id).disabled=value
 }
 async function run(target,action){
   if(busy)return
@@ -70,18 +73,25 @@ $("auth").onsubmit=e=>{
       opened={session:created,items:[]}
       snapshot=await seal(created,[])
     }else{
-      if(restore)snapshot=await readBackup($("pick").files[0])
+      if(restore)snapshot=localFub ? await readFub() : await readBackup($("pick").files[0])
+      if(!active())return
       opened=await unseal(secret,snapshot)
+      if(restore && opened.fub){
+        opened.session=await fresh(secret)
+        snapshot=await seal(opened.session,opened.items)
+      }
     }
     if(!active())return
     if(!bytes){
       await storage(db,null,snapshot)
-      if(!active()){bytes=snapshot;gate();return}
+      if(!active()){bytes=snapshot;restore=localFub=false;gate();return}
     }
     bytes=snapshot;session=opened.session;items=opened.items;idle=Date.now()
+    restore=localFub=false
+    if(opened.fub)say("notice",items.length+" FUB sorusu aktarıldı.")
     $("auth").reset()
     show("gate",false);show("tools",true);show("vault",true)
-    render()
+    render(wanted.join("/"))
   }).finally(()=>{$("pass").value="";$("repeat").value=""})
 }
 async function save(next,active){
@@ -115,8 +125,8 @@ function setImage(element,data){
   element.removeAttribute("src")
   if(data)element.src=imageURL(data)
 }
-function render(){
-  const sheets=$("sheetFilter"),oldSheet=sheets.value
+function render(initialSheet=""){
+  const sheets=$("sheetFilter"),oldSheet=initialSheet||sheets.value
   const courses=[...new Set([...DERSLER.map(d=>d.id),...items.map(q=>q.course)])]
   sheets.replaceChildren(new Option("Tümü",""),...courses.flatMap(c=>{
     const ids=[...new Set(items.filter(q=>q.course===c).map(q=>q.sheet))].sort((a,b)=>a-b)
@@ -182,8 +192,8 @@ function render(){
 function clearFilters(){
   for(const id of ["search","sheetFilter","statusFilter"])$(id).value=""
 }
-$("search").oninput=render
-$("sheetFilter").onchange=$("statusFilter").onchange=render
+$("search").oninput=()=>render()
+$("sheetFilter").onchange=$("statusFilter").onchange=()=>render()
 function preview(data){
   photo=data;setImage($("image"),photo);show("preview",!!photo)
 }
@@ -246,13 +256,23 @@ $("backup").onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   say("notice","Yedek için indirme başlatıldı. Dosyayı ve parolanı ayrı yerlerde sakla.")
 }
-$("merge").onclick=()=>{say("importError","");$("importBox").showModal()}
+function openImport(fub){
+  localFub=fub
+  say("importTitle",fub?"FUB arşivini aktar":"Yedekten soru ekle")
+  say("otherLabel",fub?"Bu tarayıcıdaki FUB arşivinin parolası":"Yedeğin parolası")
+  show("otherWrap",!fub);$("other").required=!fub
+  say("importError","");$("importBox").showModal()
+}
+$("merge").onclick=()=>openImport(false)
+$("mergeFub").onclick=()=>openImport(true)
 $("cancelImport").onclick=()=>$("importBox").close()
 $("importBox").onclose=()=>$("importForm").reset()
 $("importForm").onsubmit=e=>{
   e.preventDefault()
   run("importError",async active=>{
-    const imported=await unseal(val("otherPass"),await readBackup($("other").files[0]))
+    const source=localFub ? await readFub() : await readBackup($("other").files[0])
+    if(!active())return
+    const imported=await unseal(val("otherPass"),source)
     if(!active())return
     const next=combine(items,imported.items),n=next.length-items.length
     if(!n||await save(next,active)){
@@ -263,7 +283,12 @@ $("importForm").onsubmit=e=>{
 async function init(){
   try{
     if(window.top!==window.self||!window.isSecureContext||!crypto.subtle||!window.indexedDB)throw Error()
-    db=await connect();bytes=await storage(db);gate()
+    db=await connect();bytes=await storage(db)
+    try{
+      hasFub=(await indexedDB.databases()).some(x=>x.name==="fub-notlari-vault-v1")
+    }catch{ /* Veritabanı listesi desteklenmiyorsa .fub dosyası kullanılabilir. */ }
+    show("mergeFub",hasFub)
+    gate()
   }catch{say("fatal","Arşiv açılamadı. Sayfayı doğrudan HTTPS ile aç ve bu site için tarayıcı depolamasına izin ver.")}
 }
 init()

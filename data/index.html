@@ -7,10 +7,10 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
 <title>Data · Dönem Notları</title>
-<link rel="stylesheet" href="../site/tema.css">
+<link rel="stylesheet" href="../site/tema.css?v=20261226-5">
 <link rel="stylesheet" href="style.css">
-<script src="../dersler.js"></script>
-<script type="module" src="app.js"></script>
+<script src="../dersler.js?v=20261226-5"></script>
+<script type="module" src="app.js?v=20261226-5"></script>
 </head>
 <body>
 <header><div class="top">
@@ -39,11 +39,12 @@
 <form id="auth" class="panel" autocomplete="off">
 <h2 id="gateHeading">Arşiv oluştur</h2>
 <p id="guide" class="small"></p>
-<label id="pickWrap" hidden>Şifreli yedek<input type="file" id="pick" accept=".donem"></label>
+<label id="pickWrap" hidden>Şifreli yedek (.donem veya .fub)<input type="file" id="pick" accept=".donem,.fub"></label>
 <label>Arşiv parolası<input id="pass" type="password" maxlength="256" required autocomplete="new-password"></label>
 <label id="repeatWrap">Parolayı tekrar yaz<input id="repeat" type="password" maxlength="256" autocomplete="new-password"></label>
 <button id="go" class="primary" type="submit">Arşiv oluştur</button>
 <button type="button" class="plain" id="mode">Yedekten geri yükle</button>
+<button type="button" class="plain" id="restoreFub" hidden>FUB arşivini aktar</button>
 <p class="small" id="gateNotice" role="status"></p>
 </form>
 </section>
@@ -57,7 +58,7 @@
 <label>Föy<select id="sheetFilter"></select></label>
 <label>Durum<select id="statusFilter"><option value="">Tümü</option><option>Yeni</option><option>Tekrar et</option><option>Çözdüm</option></select></label>
 </div>
-<div class="heading small"><span id="counts" aria-live="polite"></span><button id="merge" class="plain">Yedek içe aktar</button></div>
+<div class="heading small"><span id="counts" aria-live="polite"></span><div class="tools"><button id="mergeFub" class="plain" hidden>FUB arşivini aktar</button><button id="merge" class="plain">Yedek içe aktar</button></div></div>
 <p role="status" id="notice"></p>
 <div id="items"></div>
 </section>
@@ -83,8 +84,8 @@
 <dialog id="importBox" aria-labelledby="importTitle">
 <form id="importForm" autocomplete="off"><h2 id="importTitle">Yedekten soru ekle</h2>
 <p class="small">Mevcut soruların korunur. Birebir aynı kayıtlar atlanır, değişmiş sürümler ayrı soru olarak eklenir.</p>
-<label>Şifreli yedek<input type="file" id="other" accept=".donem" required></label>
-<label>Yedeğin parolası<input type="password" id="otherPass" autocomplete="off" required maxlength="256"></label>
+<label id="otherWrap">Şifreli yedek (.donem veya .fub)<input type="file" id="other" accept=".donem,.fub" required></label>
+<label><span id="otherLabel">Yedeğin parolası</span><input type="password" id="otherPass" autocomplete="off" required maxlength="256"></label>
 <p id="importError" role="alert"></p>
 <div class="tools"><button type="button" id="cancelImport">Vazgeç</button><button class="primary" id="confirmImport" type="submit">İçe aktar</button></div>
 </form></dialog>

@@ -50,7 +50,7 @@ nav a.empty:not(.active){color:var(--muted-foreground)}
 /* Ana sayfa */
 .ana{max-width:1180px;margin:auto;padding:44px 4% 90px}.ana h1{margin:0 0 26px;font-size:clamp(25px,3.2vw,36px)}
 .ust{justify-content:space-between}.ust a:last-child{border:1px solid var(--border);border-radius:4px;padding:9px 18px;font-size:15px;font-weight:650;color:var(--accent);background:var(--bg)}.ust a:last-child:hover{background:var(--tint);text-decoration:none}
-#dersler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px}
+#dersler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 22px}
 .ders{border:1px solid var(--border);border-radius:4px;background:var(--bg);padding:0;margin:0;overflow:hidden;display:grid;grid-row:span 2;grid-template-rows:subgrid}
 .flow>h3:first-child{margin-top:0}.ders-bas{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-content:center;align-items:center;padding:16px 18px;background:var(--tint);border-bottom:1px solid var(--border)}.ders-bas .simge{grid-row:span 2;color:var(--accent)}.ders-bas h2{font-size:18px;margin:0;line-height:1.3}.ders-bas p{margin:0;color:var(--muted-foreground);font-size:15px}
 .foy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;align-items:baseline;padding:15px 18px}.foy+.foy{border-top:1px solid var(--border)}.foy:hover{background:var(--tint);text-decoration:none}.ders .tiny{margin:15px 18px}.foy:focus-visible{outline-offset:-3px}
@@ -58,7 +58,7 @@ nav a.empty:not(.active){color:var(--muted-foreground)}
 #sira{margin-top:46px}#sira h2{font-size:20px;margin-bottom:10px}#sira p{color:var(--muted-foreground);margin:0}#sira ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--border)}
 #sira a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:13px 4px;border-bottom:1px solid var(--border)}#sira a:hover{background:var(--tint);text-decoration:none}
 .sira-ad,.sira-gun{display:flex;align-items:center;gap:10px}.sira-ad .simge{color:var(--accent);flex:none}.sira-gun time{color:var(--muted-foreground);font-size:14px}
-@media(max-width:860px){#dersler{grid-template-columns:1fr}.ders{margin-bottom:16px}.ana{padding-top:28px}header .brand>span{display:none}.ana-ust .brand>span{display:inline}.ana-ust .brand{font-size:17px;gap:9px}}
+@media(max-width:860px){#dersler{grid-template-columns:1fr;gap:16px}.ana{padding-top:28px}header .brand>span{display:none}.ana-ust .brand>span{display:inline}.ana-ust .brand{font-size:17px;gap:9px}}
 
 /* SuS genel Vorlesung–Übung eşleştirmesi: ders kartı ve sol dizin. */
 .vl-ubung{background:var(--bg);font-size:13px}

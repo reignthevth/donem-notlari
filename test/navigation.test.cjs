@@ -52,3 +52,12 @@ test("Ana sayfa ve SuS föyleri güncel ders listesi sürümünü yükler",()=>{
     assert.ok(source(p).includes("site/ortak.js?v="+match[1]),p)
   }
 })
+test("Dört ders birlikte listelenir ve FUB ana sitedeki föye gider",()=>{
+  const {elements}=page("/donem-notlari/","https://example.test/donem-notlari/site/ortak.js",true)
+  const html=elements.dersler.innerHTML
+  assert.equal((html.match(/class="ders"/g)||[]).length,4)
+  for(const id of ["sinyaller","olasilik","matematik-3","fub"])assert.ok(html.includes('id="d-'+id+'"'))
+  assert.match(html,/donem-notlari\/fub\/foy-01\/\?v=/)
+  assert.match(html,/Klasik fizikten kuantum mekaniğine/)
+  assert.doesNotMatch(html,/fub-notlari\//)
+})

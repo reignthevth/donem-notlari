@@ -13,10 +13,10 @@
   --seri-1:#00856f;--seri-2:#be570f;--seri-3:#6a55c9
 }
 /* Derslerin vurgu rengi */
-[data-renk=yesil]{--accent:#28695a}[data-renk=mavi]{--accent:#2b5b8c}[data-renk=mor]{--accent:#6f4779}
+[data-renk=yesil]{--accent:#28695a}[data-renk=mavi]{--accent:#2b5b8c}[data-renk=mor]{--accent:#6f4779}[data-renk=bakir]{--accent:#95471d}
 @media(prefers-color-scheme:dark){
   :root{color-scheme:dark;--ink:#e4e6e9;--muted-foreground:#a9b0b8;--accent:#c3cad2;--border:#3b4047;--paper:#16181b;--tint:#2a2e33;--bg:#1f2226;--late:#ff9da1;--soon:#f0b577;--seri-1:#1f9e8b;--seri-2:#d9742f;--seri-3:#8f7bea}
-  [data-renk=yesil]{--accent:#8cc9b6}[data-renk=mavi]{--accent:#98c0ea}[data-renk=mor]{--accent:#d0abda}
+  [data-renk=yesil]{--accent:#8cc9b6}[data-renk=mavi]{--accent:#98c0ea}[data-renk=mor]{--accent:#d0abda}[data-renk=bakir]{--accent:#ffb184}
 }
 /* Üst çubuk her iki görünümde de koyu gridir. */
 header{color-scheme:dark;--ink:#eceef0;--muted-foreground:#b3bac2;--accent:#c3cad2;--border:#4a5058;--paper:#272b30;--tint:#3a4047;--bg:#31363c;color:var(--ink)}

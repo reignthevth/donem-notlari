@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klasik fizikten kuantum mekaniğine · FUB</title>
+<link rel="stylesheet" href="../../site/katex/katex.min.css">
+<link rel="stylesheet" href="../../site/tema.css?v=20261226-5">
+<link rel="stylesheet" href="../../site/site.css?v=20261226-5">
+<link rel="stylesheet" href="../../site/tekrar.css">
+<script defer src="../../site/katex/katex.min.js"></script>
+<script defer src="../../site/katex/auto-render.min.js"></script>
+<script defer src="../../dersler.js?v=20261226-5"></script>
+<script defer src="../../site/plan.js"></script>
+<script defer src="../../site/ortak.js?v=20261226-5"></script>
+<link rel="stylesheet" href="deney.css">
+<script defer src="../../site/foy.js?v=20261226-5"></script>
+<script defer src="../../site/tekrar.js"></script>
+<script defer src="deney.js"></script>
+</head>
+<body>
+<main>
+<section id="basla" data-nav="Kavram haritası">
+<p id="not-0" class="intro"><strong>Bir elektron ekranda tek bir iz bırakıyor. Peki binlerce elektron nasıl bir girişim deseni oluşturuyor?</strong> Bu soruya iki kez dön. Önce yarıklardan gelen dalgaların nasıl toplandığına bak. Sonra aynı hesabı bir elektronun nerede ölçüleceğini tahmin etmek için kullan.</p>
+
+<p id="not-1" class="tiny">FUB · Festkörperelektronik und Bauelemente · Grundlagen der Quantenmechanik</p>
+<h3 id="not-2">Konular birbirine nasıl bağlanıyor?</h3>
+<p id="not-3">Bir kavram seç. Önce hangi soruyu çözdüğünü, ardından hangi soruyu açık bıraktığını incele. A1, A2 ve A3 işaretleri föydeki alıştırmalara karşılık geliyor.</p>
+<div id="fub3" class="flow deney">
+<svg class="scene text-small" data-f="pic" role="img" aria-label="Seçilen kavram için fiziksel şema ve bir sonraki konuya geçiş" xmlns="http://www.w3.org/2000/svg"></svg><div class="viz-row row"><button type="button" class="btn" data-f="n0">01 Durum</button><button type="button" class="btn" data-f="n1">02 A1 · Belirsizlik</button><button type="button" class="btn" data-f="n2">03 Dalga boyu</button><button type="button" class="btn" data-f="n3">04 A2 · Foton</button><button type="button" class="btn" data-f="n4">05 A3 · Girişim</button><button type="button" class="btn" data-f="n5">06 ψ ve ölçüm</button><button type="button" class="btn" data-f="n6">07 Bantlar</button></div><div data-f="note" aria-live="polite" class="tabular-nums"></div></div>
+
+<div class="end"><a href="#durum">Klasik durum</a></div></section>
+<section id="durum" data-nav="Klasik durum">
+<h2 id="not-4">Bir sistemi tanımak ne demek?</h2>
+<p id="not-5"><strong>Zustand</strong>, modelin verebildiği tüm öngörüleri çıkarmaya yetecek en az bilgidir. Bir topun şu an 5 m konumunda olduğunu bilmek, iki saniye sonra nerede olacağını söylemeye yetmez. Hızı +2 m/s ve net kuvvet sıfırsa 9 m’ye, hızı −2 m/s ise 1 m’ye gelir. Aynı konum, iki farklı başlangıç durumu.</p>
+<p id="not-6"><strong>Teilchen ve Feld.</strong> Klasik noktasal parçacığı konum ve momentumla, \(Z=(x,p)\), izleriz. Bir alan için uzayın her noktasına değer atarız. Örneğin Maxwell denklemleri elektrik ve manyetik alanların nasıl değiştiğini açıklar. Bir dalga üst üste binebilir. Bir parçacık ölçümünde ise belirli bir noktada tek bir iz görebiliriz.</p>
+<p id="not-7"><strong>Theoriebegriff.</strong> Bir teori temel kabullerle (<em>Postulate</em>) başlar. Bunlardan sınanabilir öngörüler (<em>überprüfbare Vorhersagen</em>) çıkarırız. Örneğin çift yarıkta biri iki pürüzsüz dağılımın toplamını, diğeri aydınlık ve karanlık saçakları öngören iki modeli ekrandaki desenle ayırt edebiliriz.</p>
+<p id="not-8"><strong>Gültigkeitsbereich.</strong> Newton mekaniği, hız ışık hızından çok küçükken ve kuantum etkileri incelenen ölçekte ihmal edilebiliyorken iyi sonuç verir. Yavaş bir elektron yine de girişim gösterebilir. Hız tek başına yeterli ölçüt değildir.</p>
+<div class="formula" id="not-9">\[\frac{dZ}{dt}=F[Z(t)]\]
+\[\frac{dx}{dt}=\frac{p}{m},\quad \frac{dp}{dt}=F_{\mathrm{net}}\]<a href="#f-durum">Adımları gör</a></div>
+<p id="not-10">Soldaki F genel değişim kuralıdır. Sağdaki net kuvvet, klasik parçacığın momentumunu değiştirir. İki birinci mertebe denklem birlikte Newton’un ikinci yasasını verir. Başlangıç durumu ve hareket yasası bilindiğinde gelecekteki durumu hesaplayabiliriz.</p>
+<p id="not-11"><strong>Kuantuma geçiş.</strong> Elektron için dersin kullandığı saf durum modeli, her konuma karmaşık bir genlik ψ(x,t) atar. İlk soru şu oluyor. Aynı durumda hazırladığımız elektronları ölçünce sonuçlar nerede toplanır ve ne kadar yayılır?</p>
+</section>
+<section id="belirsizlik" data-nav="Belirsizlik">
+<h2 id="not-12">A1 · Dağılımdan belirsizliğe</h2>
+<h3 id="not-13">Ortalama ile yayılımı ayır</h3>
+<p id="not-14"><strong>Erwartungswert</strong> ölçüm sonuçlarının olasılıklarla ağırlıklandırılmış ortalamasıdır. 2, 4 ve 6 nm eşit olasılıklıysa ortalama 4 nm, karelerin ortalaması \(\frac{56}{3}\,\mathrm{nm}^2\) olur. Varyans \(\frac{56}{3}-16=\frac83\,\mathrm{nm}^2\), standart sapma yaklaşık 1,63 nm’dir.</p>
+<div class="formula" id="not-15">\[\rho=|\psi|^2\]
+\[\int_{-\infty}^{\infty}\rho\,dx=1\]
+\[\langle x\rangle=\int_{-\infty}^{\infty}x\,\rho\,dx\]<a href="#f-ortalama">Adımları gör</a></div>
+<div class="formula" id="not-16">\[(\Delta x)^2=\langle(x-\langle x\rangle)^2\rangle=\langle x^2\rangle-\langle x\rangle^2\]<a href="#f-varyans">Adımları gör</a></div>
+<p id="not-17"><strong>Slayt 17’deki ayrıntı.</strong> İlk satırda integralin içindeki x eksik. Yalnızca ρ’yu toplarsan toplam olasılığı, x ile çarpıp toplarsan ortalama konumu bulursun. Varyansın karekökü olan Δx, standart sapmadır (<em>Standardabweichung</em>).</p>
+<p id="not-18">Önce ortalamayı kaydır, sonra genişliği değiştir. Aşağıdaki Gauss dağılımında turuncu çizgiler sabit bir ölçüm aralığını gösteriyor. Her seferinde bu aralığa kaç elektron düşmesini beklediğine bak.</p>
+<div id="fub18" class="flow deney">
+<svg class="scene text-small" data-f="pic" role="img" aria-label="Gauss biçiminde hazırlanan elektronların konumları. Turuncu çizgiler −1 ve +1 nm sınırlarını gösteriyor." xmlns="http://www.w3.org/2000/svg"></svg><div class="params"><label class="form-label"><span class="read"><span>Ortalama ⟨x⟩</span><output data-f="uv"></output></span><input type="range" class="form-range" data-f="u" min="-2" max="2" step="0.1" value="0"></label><label class="form-label"><span class="read"><span>Standart sapma Δx</span><output data-f="sv"></output></span><input type="range" class="form-range" data-f="s" min="0.4" max="2" step="0.1" value="1"></label></div><div data-f="note" aria-live="polite" class="tabular-nums"></div></div>
+
+<p id="not-19">Gauss dağılımında ortalamanın bir standart sapma çevresinde yaklaşık %68,3, iki standart sapma çevresinde %95,4 olasılık bulunur. Bu yüzdeler dağılımın biçimine bağlıdır. Beklenen değer her zaman en olası sonuç olmak zorunda değildir.</p>
+<h3 id="not-20">A1a · Ort ve Impuls aynı anda ne kadar dar olabilir?</h3>
+<div class="formula" id="not-21">\[\Delta x\,\Delta p_x\geq\frac{\hbar}{2}\]
+\[\hbar=\frac{h}{2\pi}\]
+\[\Delta x\,\Delta k_x\geq\frac12\]<a href="#f-heisenberg">Adımları gör</a></div>
+<p id="not-22"><strong>Unschärferelation.</strong> Aynı durumda konum ve aynı yöndeki momentum dağılımlarını birlikte istediğimiz kadar daraltamayız. Δx küçüldükçe Δp için gereken alt sınır büyür. Eşitlik yalnızca özel durumlarda sağlanır. \(\Delta p=\hbar\Delta k\) olduğundan sağdaki bağıntı da aynı ilişkiyi anlatır.</p>
+<p id="not-23"><strong>Energie–Zeit.</strong> Föyde \(\Delta W\,\Delta t\ge\hbar/2\) biçimini görüyorsun. Burada Δt sistemin belirli bir değişim geçirdiği karakteristik süre olarak yorumlanabilir. Kısa ömürlü uyarılmış durumların geniş spektral çizgileri bu fikirle ilişkilidir. Δt’yi doğrudan saat hatası gibi kullanma.</p>
+<p id="not-24"><em>Almanca kısa cevap</em> · Ort und Impuls eines Teilchens können im selben Zustand nicht gleichzeitig beliebig scharf sein. Das Produkt ihrer Standardabweichungen beträgt mindestens \(\hbar/2\).</p>
+<h3 id="not-25">A1b · Futbol topu çizgiyi geçti mi?</h3>
+<p id="not-26">Föyde 0,5 kg kütleli top için verilen 0,001 m/s hassasiyeti hız dağılımının standart sapması gibi kullanıyoruz. Bu, alıştırmanın yaklaşık modelidir. Cihazın ölçüm hassasiyeti ve kuantum durumunun dağılımı ayrı büyüklüklerdir.</p>
+<div class="formula" id="not-27">\[\Delta p=m\Delta v=5\cdot10^{-4}\,\mathrm{kg\,m/s}\]
+\[\Delta x_{\min}=\frac{\hbar}{2m\Delta v}\approx1{,}055\cdot10^{-31}\,\mathrm{m}\]<a href="#f-top">Adımları gör</a></div>
+<p id="not-28"><strong>Ne öğrendin?</strong> Bu sayı topun gerçek konum hatasını vermez. Kuantum sınırının gol çizgisi ölçümünü pratikte kısıtlamayacak kadar küçük olduğunu gösterir. Aynı hız belirsizliğinde elektron için alt sınır yaklaşık 5,79 cm olur.</p>
+</section>
+<section id="de-broglie" data-nav="De Broglie">
+<h2 id="not-29">Momentum neden bir dalga boyuna karşılık geliyor?</h2>
+<p id="not-30"><strong>Welle–Teilchen-Dualismus.</strong> Elektron tek tek sayılabilir ve bir girişim deseni oluşturabilir. Işık girişim gösterir ve enerjisini fotonlar biçiminde aktarır. De Broglie, parçacığın momentumunu dalganın uzayda ne kadar hızlı salındığına bağlar.</p>
+<div class="formula" id="not-31">\[p=\hbar k=\frac{h}{\lambda}\]
+\[k=\frac{2\pi}{\lambda}\]
+\[\lambda=\frac{h}{mv}\quad(v\ll c)\]<a href="#f-broglie">Adımları gör</a></div>
+<p id="not-32">Hızı sabit tutup futbol topundan elektrona geç. Ardından yalnızca hız belirsizliğini değiştir. Hangi sonuç değişiyor?</p>
+<div id="fub32" class="flow deney">
+<div class="viz-row row"><button type="button" class="btn" data-f="ball">Futbol topu</button><button type="button" class="btn" data-f="el">Elektron</button></div><svg class="scene text-small" data-f="pic" role="img" aria-label="Logaritmik metre cetvelinde eşik ve dalga boyu" xmlns="http://www.w3.org/2000/svg"></svg><div class="params"><label class="form-label"><span class="read"><span>Hız v</span><output data-f="vv"></output></span><input type="range" class="form-range" data-f="v" min="1" max="100" step="1" value="20"></label><label class="form-label"><span class="read"><span>Hız belirsizliği Δv</span><output data-f="zv"></output></span><input type="range" class="form-range" data-f="z" min="-5" max="-1" step="0.1" value="-3"></label></div><div data-f="note" aria-live="polite" class="tabular-nums"></div></div>
+
+<p id="not-33"><strong>Sembol tuzağı.</strong> λ için hızın kendisini, Δx sınırı için hızın dağılımını kullanırsın. 20 m/s hızla giden top için \(\lambda\simeq6{,}63\cdot10^{-35}\,\mathrm{m}\), aynı hızdaki elektron için \(\lambda\simeq36{,}4\,\mu\mathrm{m}\). Elektronun momentumu küçüldükçe dalga boyu büyür. Işık içinse sıradaki soru, tek bir fotonun ne kadar enerji taşıdığıdır.</p>
+</section>
+<section id="fotoelektrik" data-nav="Fotoelektrik olay">
+<h2 id="not-34">A2 · Bir foton elektronu koparabilir mi?</h2>
+<h3 id="not-35">A2a ve A2b · Dalga boyundan enerjiye</h3>
+<p id="not-36">Bir dalga boyu boyunca ilerlemek bir periyot sürer. Boşlukta \(c=\lambda f\) olduğundan dalga boyu yarıya inince frekans iki katına çıkar. Fotonun taşıdığı enerji de iki katına çıkar.</p>
+<div class="formula" id="not-37">\[f=\frac{c}{\lambda}\]
+\[W_\gamma=hf=\frac{hc}{\lambda}\]
+\[W_\gamma[\mathrm{eV}]\simeq\frac{1240}{\lambda[\mathrm{nm}]}\]<a href="#f-foton">Adımları gör</a></div>
+<p id="not-38"><strong>A2a · Sichtbares Licht.</strong> Föyün yaklaşık görünür aralığı 400–800 nm. Mor uçta 7,5 × 10¹⁴ Hz ve 3,10 eV, kırmızı uçta 3,75 × 10¹⁴ Hz ve 1,55 eV bulursun. Daha kısa dalga boyunda morötesi, daha uzun dalga boyunda kızılötesi yer alır.</p>
+<p id="not-39"><strong>Elektronenvolt.</strong> Bir elektron 1 V’luk hızlandırıcı potansiyel farkından geçerken 1 eV kinetik enerji kazanır. \(1\,\mathrm{eV}\simeq1{,}602\cdot10^{-19}\,\mathrm J\). Joule değerini eV’ye çevirmek için bu sayıya böl. Ters yönde çarp. V gerilimi, eV enerjiyi ölçer.</p>
+<p id="not-40"><strong>A2b · Energiequant.</strong> 1000 m’lik radyo dalgasında \(f\simeq\frac{3\cdot10^8}{1000}\,\mathrm{Hz}=300\,\mathrm{kHz}\). Tek fotonun enerjisi yaklaşık 1,99 × 10⁻²⁸ J, yani 1,24 × 10⁻⁹ eV olur. Aşağıda UKW ve Röntgen seçerek aynı iki adımı diğer dalga boylarında izle.</p>
+<div id="fub40" class="flow deney">
+<div class="viz-row row"><button type="button" class="btn" data-f="a0">Radyo</button><button type="button" class="btn" data-f="a1">UKW</button><button type="button" class="btn" data-f="a2">Mor</button><button type="button" class="btn" data-f="a3">Kırmızı</button><button type="button" class="btn" data-f="a4">Röntgen</button></div><svg class="scene text-small" data-f="pic" role="img" aria-label="Seçilen dalganın logaritmik spektrumdaki yeri" xmlns="http://www.w3.org/2000/svg"></svg><div data-f="note" aria-live="polite" class="tabular-nums"></div></div>
+
+<p id="not-41">3 m için 100 MHz ve 4,14 × 10⁻⁷ eV, 10 nm için yaklaşık 3 × 10¹⁶ Hz ve 124 eV elde edersin. <strong>Ne öğrendin?</strong> Bir radyo vericisinin toplam gücü çok büyük olsa bile tek bir radyo fotonu çok az enerji taşır.</p>
+<h3 id="not-42">A2c ve A2d · Enerji nereye gidiyor?</h3>
+<p id="not-43"><strong>Austrittsarbeit</strong> bir elektronu metal yüzeyinden vakuma çıkarmak için gereken en az enerjidir. Tek fotonlu modelde fotonun enerjisi bu eşiğin altındaysa ışık şiddetini artırmak yetmez. Eşik aşılırsa aynı frekansta daha fazla ışık genellikle daha fazla elektron çıkarır. En hızlı elektronun enerjisini frekans belirler.</p>
+<div class="formula" id="not-44">\[hf=W_a+W_{\mathrm{kin,max}}\]
+\[W_{\mathrm{kin,max}}=\frac12 m_e v_{\max}^2=e|U_{\mathrm{stop}}|\]<a href="#f-foto">Adımları gör</a></div>
+<p id="not-45">İlk eşitlik elektron çıkabildiğinde geçerlidir. Son eşitlikte en hızlı elektronu bile durduracak ters gerilimin büyüklüğünü hesaplıyoruz.</p>
+<p id="not-46"><strong>A2c₁ · Grenzfrequenz.</strong> Potasyum için \(W_a=2{,}25\,\mathrm{eV}\). Eşikte kinetik enerji sıfıra iner.</p>
+<div class="formula" id="not-47">\[f_g=\frac{W_a}{h}\approx5{,}44\cdot10^{14}\,\mathrm{Hz}\]
+\[\lambda_g=\frac{hc}{W_a}\approx551\,\mathrm{nm}\]<a href="#f-esik">Adımları gör</a></div>
+<p id="not-48">Minimum frekans, maksimum dalga boyuna karşılık gelir. Slayttaki 551,5 nm yuvarlatılmış c ve f değerleriyle bulunur. Potasyumda önce 700 nm, sonra 500 nm dene. Eşik geçilince enerjinin nasıl paylaşıldığını izle.</p>
+<div id="fub48" class="flow deney">
+<div class="viz-row row"><button type="button" class="btn" data-f="k">Potasyum · 2,25 eV</button><button type="button" class="btn" data-f="mg">Magnezyum · 3,70 eV</button></div><svg class="scene text-small" data-f="pic" role="img" aria-label="Bir fotonun enerjisi ve metalin çıkış eşiği. Eşik üstünde kalan kısım elektronun en yüksek kinetik enerjisidir." xmlns="http://www.w3.org/2000/svg"></svg><label class="form-label"><span class="read"><span>Dalga boyu</span><output data-f="lv"></output></span><input type="range" class="form-range" data-f="l" min="50" max="800" step="1" value="100"></label><div class="viz-row row"><button type="button" class="btn" data-f="p50">50 nm</button><button type="button" class="btn" data-f="p100">100 nm</button><button type="button" class="btn" data-f="p302">302 nm</button><button type="button" class="btn" data-f="p500">500 nm</button><button type="button" class="btn" data-f="p700">700 nm</button></div><div data-f="note" aria-live="polite" class="tabular-nums"></div></div>
+
+<p id="not-49"><strong>A2c₂ · Schnellste Elektronen.</strong> 100 nm’de foton 12,40 eV getirir. 2,25 eV çıkış işini düşünce 10,15 eV kalır. Kütleyi kg cinsinden kullanıyorsan enerjiyi önce joule’e çevir.</p>
+<div class="formula" id="not-50">\[v_{\max}=\sqrt{\frac{2W_{\mathrm{kin,max}}}{m_e}}\simeq1{,}89\cdot10^6\,\mathrm{m/s}\]<a href="#f-hiz">Adımları gör</a></div>
+<p id="not-51">50 nm’de foton enerjisi iki katına çıkar. Çıkış işi aynı kalır. 22,55 eV kinetik enerji yaklaşık 2,82 × 10⁶ m/s hız verir. <strong>Hız oranı yaklaşık 1,49’dur.</strong> Önce sabit çıkış işini çıkarır, sonra karekök alırsın.</p>
+<p id="not-52"><strong>A2d · Gegenspannung.</strong> Magnezyuma geç ve \(\lambda=302\,\mathrm{nm}\) seç. Fotonun 4,11 eV enerjisinden 3,70 eV çıkış işini çıkar. Maksimum 0,41 eV kalır. Anot katottan yaklaşık 0,41 V daha düşük potansiyelde olursa fotoakım kesilir. <em>Gerade nicht die Anode erreichen</em> ifadesi en hızlı elektronu bile durduracak sınırı soruyor.</p>
+<h3 id="not-53">A2e · Bir filmi pozlamak için kaç foton gerekir?</h3>
+<p id="not-54"><strong>Belichtung.</strong> Film için birim alan başına \(S=10^{-6}\,\mathrm{J/m}^2\) enerji gerekiyor. \(1\,\mathrm{mm}^2=(10^{-3}\,\mathrm{m})^2=10^{-6}\,\mathrm{m}^2\) olduğundan bu bölgenin toplam ihtiyacı 10⁻¹² J. 550 nm’de tek bir foton yaklaşık 3,61 × 10⁻¹⁹ J taşır.</p>
+<div class="formula" id="not-55">\[N=\frac{SA}{W_\gamma}=\frac{SA\lambda}{hc}\approx2{,}77\cdot10^6\]<a href="#f-film">Adımları gör</a></div>
+<p id="not-56">Alanı ikiye katla. Ardından alanı sabit tutup dalga boyunu büyüt. İki durumda da gereken foton sayısı artıyor. İlkinde daha fazla toplam enerji gerekiyor, ikincisinde her foton daha az enerji getiriyor. Modelde gereken S değerini sabit tutuyoruz.</p>
+<div id="fub56" class="flow deney">
+<div class="params"><label class="form-label"><span class="read"><span>Pozlanan alan</span><output data-f="av"></output></span><input type="range" class="form-range" data-f="a" min="0.25" max="4" step="0.25" value="1"></label><label class="form-label"><span class="read"><span>Dalga boyu</span><output data-f="lv"></output></span><input type="range" class="form-range" data-f="l" min="400" max="800" step="5" value="550"></label></div><svg class="scene text-small" data-f="pic" role="img" aria-label="Gerekli foton sayısını gösteren yaklaşık nokta sayısı. Bir nokta 50 bin fotona karşılık gelir." xmlns="http://www.w3.org/2000/svg"></svg><div data-f="note" aria-live="polite" class="tabular-nums"></div></div>
+
+<p id="not-57"><strong>A2’den A3’e.</strong> Tek tek fotonları sayabiliyoruz. Peki ekranda hangi noktalara daha çok foton düşeceğini nasıl hesaplarız? Bunun için iki yarıktan gelen dalgaların fazlarını da hesaba katmalıyız.</p>
+</section>
+<section id="cift-yarik" data-nav="Çift yarık">
+<h2 id="not-58">A3 · Çift yarıkta aydınlık ve karanlık nasıl oluşur?</h2>
+<h3 id="not-59">A3a · Girişim önce genliklerde olur</h3>
+<p id="not-60">Su dalgalarında iki tepe karşılaşınca yükseklikler toplanır. Bir tepe ile aynı büyüklükteki çukur karşılaşınca yüzey o noktada düz kalabilir. Slayt 28’de tek yarık eğrileri ile iki yarık açıkken ölçülen eğri arasındaki farkı bu <em>Überlagerung</em> açıklar.</p>
+<div class="formula" id="not-61">\[I_{12}=|a_1+a_2|^2=I_1+I_2+2\sqrt{I_1I_2}\cos(\Delta\varphi)\]<a href="#f-girisim">Adımları gör</a></div>
+<p id="not-62">İki genliğin büyüklüğü 2 ise her birinin şiddeti 4 birimdir. Aynı fazda toplam şiddet 16, zıt fazda 0 olabilir. Işıkta parlak ve karanlık çizgiler oluşur. Klasik dalga modeli ışığın girişimini açıklar. Elektronlarda şaşırtıcı olan, tek tek noktasal kayıtların da zamanla böyle bir desen oluşturmasıdır.</p>
+<p id="not-63"><em>Almanca kısa cevap</em> · Auf dem Schirm entstehen abwechselnd helle und dunkle Streifen. Je nach Gangunterschied überlagern sich die kohärenten Wellen konstruktiv oder destruktiv.</p>
+<h3 id="not-64">A3b · İki yolun farkından saçak aralığına</h3>
+<p id="not-65">633 nm’lik lazer yarıklara dik geliyor. Yarık merkezleri arasındaki \(d=0{,}30\,\mathrm{mm}\), perde uzaklığı \(L=1{,}00\,\mathrm{m}\). Şekildeki x, perdede merkezden ölçülen konumdur. Δℓ iki ışının yol farkıdır. Δx ise komşu iki aydınlık çizginin uzaklığıdır.</p>
+<p id="not-66"><strong>Pisagor yolu.</strong> Yarıklar merkezden d/2 yukarıda ve aşağıda. x pozitifken alt yarığın ışığı daha uzun yol alır. Merkezde iki yol eşit olduğundan aydınlık bir saçak görürüz.</p>
+<div class="formula" id="not-67">\[\ell'=\sqrt{L^2+(x+d/2)^2}\]
+\[\ell''=\sqrt{L^2+(x-d/2)^2}\]<a href="#f-pisagor">Adımları gör</a></div>
+<p id="not-68"><strong>Geometrik yol.</strong> L ≫ d olduğu için yarıklara yakın ışınları yaklaşık paralel alabiliriz. Böylece \(\Delta\ell\simeq d|\sin\alpha|\) olur. Ayrıca \(|x|\ll L\) ise \(\sin\alpha\simeq\tan\alpha=x/L\). İki yaklaşım birlikte \(\Delta\ell\simeq d|x|/L\) verir.</p>
+<p id="not-69"><strong>Maximum</strong> için yol farkı 0, λ, 2λ, … olur. <strong>Minimum</strong> için λ/2, 3λ/2, … olur. Slayt 34’te yarım dalgalar sayılıyor. Çift sayılar maksimum, tek sayılar minimum verir. Aşağıda n doğrudan parlak saçak mertebesidir.</p>
+<div class="formula" id="not-70">\[x_n\simeq n\frac{\lambda L}{d},\quad n=0,\pm1,\pm2,\ldots\]
+\[\Delta x=x_{n+1}-x_n\simeq\frac{\lambda L}{d}\]<a href="#f-aralik">Adımları gör</a></div>
+<p id="not-71"><strong>A3b sonucu.</strong> 633 × 10⁻⁹ m ile 1 m’yi çarpıp 0,30 × 10⁻³ m’ye böldüğünde \(\Delta x\simeq2{,}11\,\mathrm{mm}\) bulursun. L iki katına çıkarsa desen genişler, d iki katına çıkarsa sıklaşır. Tek yarığın genişliğinden kaynaklanan şiddet değişimini bu hesapta ihmal ediyoruz.</p>
+<p id="not-72">Önce 633 nm’de aydınlık ve karanlık noktaları incele. Sonra A3c’yi seçip iki ikinci mertebe arasındaki aralıkları say.</p>
+<div id="fub72" class="flow deney">
+<div class="viz-row row"><button type="button" class="btn" data-f="b">A3b · 633 nm</button><button type="button" class="btn" data-f="c">A3c · 510 nm</button></div><svg class="scene text-small" data-f="pic" role="img" aria-label="Şematik çift yarık ve perdenin merkezindeki 16 milimetrenin ışık şiddeti. Çizgiler mertebeleri gösteriyor." xmlns="http://www.w3.org/2000/svg"></svg><div class="params"><label class="form-label"><span class="read"><span>Dalga boyu λ</span><output data-f="lv"></output></span><input type="range" class="form-range" data-f="l" min="400" max="750" step="1" value="633"></label><label class="form-label"><span class="read"><span>Yarık aralığı d</span><output data-f="dv"></output></span><input type="range" class="form-range" data-f="d" min="0.2" max="0.6" step="0.01" value="0.3"></label><label class="form-label"><span class="read"><span>Perde uzaklığı L</span><output data-f="zv"></output></span><input type="range" class="form-range" data-f="z" min="0.5" max="2" step="0.05" value="1"></label><label class="form-label"><span class="read"><span>Yol farkı / λ</span><output data-f="nv"></output></span><input type="range" class="form-range" data-f="n" min="0" max="2" step="0.25" value="1"></label></div><div data-f="note" aria-live="polite" class="tabular-nums"></div></div>
+
+<h3 id="not-73">A3c · Neden 6,8 mm’yi iki kez ikiye bölüyoruz?</h3>
+<p id="not-74"><em>Die beiden Maxima 2. Ordnung</em> ifadesi −2 ve +2 mertebelerini anlatır. İlk bölme 6,8 mm’den merkez ile +2 arasındaki 3,4 mm’yi bulur. İkinci bölme +2’ye kadar iki aralık olduğu için komşu saçak uzaklığını 1,7 mm verir.</p>
+<div class="formula" id="not-75">\[\lambda\simeq\frac{x_2d}{2L}=\frac{(3{,}4\cdot10^{-3})(0{,}30\cdot10^{-3})}{2\cdot1}\,\mathrm{m}=510\,\mathrm{nm}\]<a href="#f-ikinci">Adımları gör</a></div>
+<p id="not-76"><strong>Kontrol.</strong> İlk lazerde komşu saçaklar 2,11 mm aralıklıydı. Yeni lazerde yalnızca 1,7 mm. Aynı düzenekte daha kısa bir dalga boyu bulman gerekiyor. 510 nm bu beklentiyle uyumlu.</p>
+</section>
+<section id="schrodinger" data-nav="Schrödinger ve Born">
+<h2 id="not-77">Schrödinger ve Born · Durumdan ölçüme</h2>
+<p id="not-78">İlk bölümdeki Z(t) şimdi ψ(x,t) ile temsil ediliyor. Çift yarıkta genlikleri topladık. Bu genliklerin nereden geldiğini ve ölçümle nasıl ilişkilendirildiğini açıklamak için iki ayrı kurala ihtiyacımız var.</p>
+<h3 id="not-79">1. Postulat · Durum zamanla nasıl değişir?</h3>
+<p id="not-80">Bu derste tek boyutlu, spin etkileri ihmal edilen bir parçacığın saf durumunu ele alıyoruz. Başlangıç dalga fonksiyonu, potansiyel enerji ve uygun sınır koşulları verildiğinde zamana bağlı Schrödinger denklemi ψ’nin nasıl değiştiğini belirler.</p>
+<div class="formula" id="not-81">\[i\hbar\frac{\partial\psi}{\partial t}=\underbrace{-\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2}}_{\text{Kinetik terim}}+\underbrace{V(x,t)\psi}_{\text{Potansiyel terim}}=\hat H\psi\]<a href="#f-schrodinger">Adımları gör</a></div>
+<p id="not-82"><strong>Hamiltonoperator.</strong> Sağ tarafta toplam enerji operatörü ψ’ye etki eder. Kinetik terim klasik \(\frac{p^2}{2m}\) ifadesinden, momentum operatörü \(-i\hbar\frac{\partial}{\partial x}\) kullanılarak elde edilir. Sol tarafta zamana göre birinci türev var. Önceki genel gelişim kuralında F artık ψ’ye \(-\frac{i}{\hbar}\hat H\) uygulamak demek.</p>
+<h3 id="not-83">2. Postulat · Ölçümler nerede toplanır?</h3>
+<p id="not-84"><strong>Bornsche Regel.</strong> Normalize edilmiş bir dalga fonksiyonunun mutlak değerinin karesi konum olasılığı yoğunluğudur. Belirli bir aralıkta ölçüm olasılığı eğrinin altındaki alandır. Tek bir elektronu ölçtüğünde bir konum kaydedersin. Dağılımı, aynı hazırlığı çok kez tekrarlayarak sınarsın.</p>
+<div class="formula" id="not-85">\[\rho(x,t)=\psi^*(x,t)\psi(x,t)\]
+\[P(a\leq x\leq b)=\int_a^b\rho(x,t)\,dx\]<a href="#f-born">Adımları gör</a></div>
+<p id="not-86"><strong>Fazı neden saklıyoruz?</strong> Tek başına \(\psi=Ae^{i\varphi}\) için mutlak değer karesi \(|A|^2\) olur. Ortak bir faz bunu değiştirmez. İki yol varsa aralarındaki bağıl faz, genlikler toplanırken sonucu değiştirir. Bu yüzden tek yarık yoğunluklarını bilmek iki yarığın desenini hesaplamaya yetmez.</p>
+<p id="not-87">Aynı ekrana önce 50, sonra binlerce elektron gönder. Ardından hangi yarıktan geçildiği tam ayırt edilebilir olduğunda deseni karşılaştır. Noktalar, ideal iki yol modelinden rastgele örnekleniyor.</p>
+<div id="fub87" class="flow deney">
+<div class="viz-row row"><button type="button" class="btn" data-f="no">Yollar ayırt edilemiyor</button><button type="button" class="btn" data-f="yes">Yollar ayırt ediliyor</button></div><svg class="scene text-small" data-f="pic" role="img" aria-label="Elektronların tek tek oluşturduğu benzetim izleri. Yollar ayrılmadığında girişim saçakları belirir." xmlns="http://www.w3.org/2000/svg"></svg><div class="viz-row row"><button type="button" class="btn" data-f="few">50 elektron</button><button type="button" class="btn" data-f="many">5.000 elektron</button><button type="button" class="btn" data-f="more">500 daha gönder</button></div><div data-f="note" aria-live="polite" class="tabular-nums"></div></div>
+
+<p id="not-88"><strong>Baştaki sorunun cevabı.</strong> Yollar ayırt edilemiyorsa ψ₁ ve ψ₂ birlikte girişim yapar. Olasılık yoğunluğu \(|\psi_1+\psi_2|^2\) olur. Yolları tam ayırt edebilen bir düzenekte girişim terimi kaybolur ve iki yolun olasılık katkıları toplanır. Ölçümün kaydına birinin bakması gerekmez. Tek tek izler yerel kalır. Çok sayıda izin dağılımı dalga özelliğini gösterir.</p>
+<p id="not-89"><strong>Neyi kesin biliyoruz?</strong> Kapalı bir sistemde ölçümler arasında ψ’nin gelişimi belirlenmiştir. Bu bilgi, tek ölçümün hangi noktada biteceğini genellikle belirlemez. A1’deki Δx tam da bu olası sonuçların yayılımıdır.</p>
+</section>
+<section id="kati-hal" data-nav="Katı hal ve diyot">
+<h2 id="not-90">Katı hal elektroniğine dönüş</h2>
+<p id="not-91"><strong>Schrödinger denklemi ne işime yarayacak?</strong> Kristalde atomlar elektron için yaklaşık periyodik bir potansiyel oluşturur. Bu potansiyelde Schrödinger denkleminin izin verdiği enerji bölgelerine <em>Energiebänder</em> denir. Bant aralığında (<em>Bandlücke</em>) ideal kristalin izinli elektron durumları yoktur.</p>
+<p id="not-92"><strong>Bir elektron yeterli enerji alırsa ne olur?</strong> Yarı iletkende elektron değerlik bandından (<em>Valenzband</em>) iletim bandına (<em>Leitungsband</em>) geçebilir ve arkasında bir boşluk (<em>Loch</em>) bırakır. Her ikisi de akıma katkıda bulunabilir. A2’deki çıkış işi, elektronu yüzeyden vakuma çıkarmanın bedeliydi. Bant aralığı ise kristalin içindeki iki bant arasındaki enerji farkıdır.</p>
+<p id="not-93"><strong>pn-Diode.</strong> n tarafında elektronlar, p tarafında boşluklar çoğunluktadır. Birleşme bölgesindeki difüzyon ve geride kalan yüklü katkı atomları iç elektrik alan oluşturur. İleri kutuplama bariyeri azaltır, ters kutuplama büyütür. İlk dersteki diyot sorusuna giden yol, kuantum durumlarından izinli enerjilere ve oradan yük taşıyıcılarına uzanır.</p>
+</section>
+<section id="test" data-nav="Kendini dene">
+<h2 id="not-94">Kendini dene</h2>
+<p id="not-95">Her soruda önce hangi fiziksel büyüklüğün sorulduğunu belirle. Bir seçim yapınca gerekçeyi ve tekrar bakabileceğin bölüm numarasını göreceksin. Tur sonunda yanlış yaptığın soruları yeniden çözebilirsin.</p>
+<div id="fub95" class="flow deney">
+<div class="read"><span data-f="idx"></span><span data-f="count"></span></div><div class="progress" role="progressbar" aria-label="Yanıtlanan sorular" aria-valuemin="0" aria-valuemax="100" data-f="pr"><div class="progress-bar" data-f="bar"></div></div><b data-f="question"></b><div class="ans" data-f="choices"><button type="button" class="btn" data-f="a0"></button><button type="button" class="btn" data-f="a1"></button><button type="button" class="btn" data-f="a2"></button></div><div data-f="note" aria-live="polite" class="tabular-nums"></div><div class="viz-row row"><button type="button" class="btn" data-f="next">Sonraki soru</button><button type="button" class="btn" data-f="all">Baştan çöz</button></div></div>
+
+<p id="not-96"><strong>Son kontrol</strong> · Δx sembolü A1’de standart sapma, A3’te iki saçak arasındaki mesafe. h ile ℏ arasında 2π çarpanı var. Bir fotonun enerjisiyle toplam ışık enerjisini, eV ile V’yi, yoğunlukla olasılığı ayır.</p>
+<p id="not-97" class="tiny"><em><a href="#f-sabit">Sabitler</a></em> · c ≈ 3,00 × 10⁸ m/s · h ≈ 6,626 × 10⁻³⁴ J s · ℏ ≈ 1,055 × 10⁻³⁴ J s · e ≈ 1,602 × 10⁻¹⁹ C · mₑ ≈ 9,109 × 10⁻³¹ kg.</p>
+<p id="not-98" class="tiny"><em>Kapsam</em> · FUB 1. Übung, Grundlagen der Quantenmechanik. Bu bağımsız çalışma notları, derste ele alınan konulara ve A1–A3 alıştırmalarına dayanır. Etkileşimli örnekler aynı fiziksel bağıntılarla hesaplanır. Son basamaklar slaytlardaki yuvarlamalardan farklı olabilir.</p>
+<p class="tiny"><a href="#tekrar">Tekrarı kaydet</a></p></section>
+<!-- Formüller -->
+<section id="formuller" data-nav="Formüller">
+
+<h2 id="fx-title">Formüller ve türetimler</h2>
+<p>Önce sonucu incele. Kartı açınca başlangıç varsayımlarını, ara işlemleri ve sayısal örnekleri görebilirsin. Temel yasalar ve postulatlarda hangi adımın kabul edildiği ayrıca belirtiliyor.</p>
+<div class="fxgroup" data-group="0"><h3>Temeller · Durum ve dalga fonksiyonu</h3>
+<details class="fx" data-konu="basla" data-simgeler="πℏ" id="f-sabit" data-label="Başvuru · Sabitler ve birim dönüşümleri">
+<summary><span class="fxhead"><span class="fxref">01 / Başvuru</span><strong>Sabitler ve birim dönüşümleri</strong></span>
+\[\hbar=\frac{h}{2\pi}\simeq1{,}055\cdot10^{-34}\,\mathrm{J\,s}\]<span class="fxexpand">4 adım</span></summary><ol>
+<li>Planck sabiti ve ışığın boşluktaki hızı foton hesaplarında birlikte kullanılır.\[h=6{,}62607015\cdot10^{-34}\,\mathrm{J\,s}\]
+\[c=299\,792\,458\,\mathrm{m/s}\]</li>
+<li>Elektronun kütlesini ve temel yükün büyüklüğünü ayır. Elektronun yükü eksi işaretlidir.\[m_e\simeq9{,}109\cdot10^{-31}\,\mathrm{kg}\]
+\[e=1{,}602176634\cdot10^{-19}\,\mathrm{C}\]</li>
+<li>Enerjiyi eV cinsinden tutmak istersen Planck sabitini de aynı enerji birimine çevir.\[h\simeq\frac{6{,}62607\cdot10^{-34}}{1{,}60218\cdot10^{-19}}\,\mathrm{eV\,s}\]
+\[h\simeq4{,}13567\cdot10^{-15}\,\mathrm{eV\,s}\]</li>
+<li>Frekans ve uzunluk dönüşümlerini sayıların yerine yazmadan önce yap.\[1\,\mathrm{kHz}=10^3\,\mathrm{Hz},\quad1\,\mathrm{MHz}=10^6\,\mathrm{Hz}\]
+\[1\,\mathrm{mm}=10^{-3}\,\mathrm m,\quad1\,\mathrm{nm}=10^{-9}\,\mathrm m\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[\hbar=\frac{h}{2\pi}\simeq1{,}055\cdot10^{-34}\,\mathrm{J\,s}\]
+
+\[h=6{,}62607015\cdot10^{-34}\,\mathrm{J\,s}\]
+
+\[c=299\,792\,458\,\mathrm{m/s}\]
+
+\[m_e\simeq9{,}109\cdot10^{-31}\,\mathrm{kg}\]
+
+\[e=1{,}602176634\cdot10^{-19}\,\mathrm{C}\]
+
+\[h\simeq\frac{6{,}62607\cdot10^{-34}}{1{,}60218\cdot10^{-19}}\,\mathrm{eV\,s}\]
+
+\[h\simeq4{,}13567\cdot10^{-15}\,\mathrm{eV\,s}\]
+
+\[1\,\mathrm{kHz}=10^3\,\mathrm{Hz},\quad1\,\mathrm{MHz}=10^6\,\mathrm{Hz}\]
+
+\[1\,\mathrm{mm}=10^{-3}\,\mathrm m,\quad1\,\mathrm{nm}=10^{-9}\,\mathrm m\]</pre></details>
+</details>
+<details class="fx" data-konu="not-9" data-simgeler="" id="f-durum" data-label="Klasik model · Durumun gelişimi · Evolutionsgleichung">
+<summary><span class="fxhead"><span class="fxref">02 / Klasik model</span><strong>Durumun gelişimi · Evolutionsgleichung</strong></span>
+\[\frac{dZ}{dt}=F[Z(t)]\]<span class="fxexpand">5 adım</span></summary><ol>
+<li>Sabit kütleli bir parçacıkta koordinat ile momentumu birlikte seç. Başlangıçta ikisini de bilmelisin.\[Z(t)=\begin{pmatrix}x(t)\\p(t)\end{pmatrix}\]</li>
+<li>Hız, konumun zamana göre değişimidir. Düşük hızda momentumu yerine yaz.\[v=\frac{dx}{dt},\qquad p=mv\]
+\[\frac{dx}{dt}=\frac{p}{m}\]</li>
+<li>Newton’un ikinci yasasını momentum cinsinden ifade et.\[F_{\mathrm{net}}=m\frac{d^2x}{dt^2}=\frac{dp}{dt}\]</li>
+<li>İki birinci mertebe denklemini yan yana getir. Sol taraftaki türev durumun tamamına etki eder.\[\frac{d}{dt}\begin{pmatrix}x\\p\end{pmatrix}=\begin{pmatrix}p/m\\F_{\mathrm{net}}\end{pmatrix}\]</li>
+<li>Net kuvvet sıfırsa momentum sabit kalır. Başlangıç anından itibaren hızı integre et.\[x(t)=x_0+v_0(t-t_0)\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[\frac{dZ}{dt}=F[Z(t)]\]
+
+\[Z(t)=\begin{pmatrix}x(t)\\p(t)\end{pmatrix}\]
+
+\[v=\frac{dx}{dt},\qquad p=mv\]
+
+\[\frac{dx}{dt}=\frac{p}{m}\]
+
+\[F_{\mathrm{net}}=m\frac{d^2x}{dt^2}=\frac{dp}{dt}\]
+
+\[\frac{d}{dt}\begin{pmatrix}x\\p\end{pmatrix}=\begin{pmatrix}p/m\\F_{\mathrm{net}}\end{pmatrix}\]
+
+\[x(t)=x_0+v_0(t-t_0)\]</pre></details>
+</details>
+<details class="fx" data-konu="schrodinger" data-simgeler="πψω" id="f-kompleks" data-label="Euler bağıntısı · Karmaşık genlik · Wellenfunktion">
+<summary><span class="fxhead"><span class="fxref">03 / Euler bağıntısı</span><strong>Karmaşık genlik · Wellenfunktion</strong></span>
+\[|\psi|^2=\psi^*\psi\]<span class="fxexpand">5 adım</span></summary><ol>
+<li>Elektrik mühendisliğinde j, fizikte i kullanılır. İkisi de sanal birimi simgeler.\[i^2=j^2=-1,\qquad e^{i\phi}=\cos\phi+i\sin\phi\]</li>
+<li>Tek frekanslı örnekte fazı yaz. Bu, genel dalga fonksiyonunun özel bir örneğidir.\[\psi=Ae^{i\omega t},\qquad\omega=2\pi f\]</li>
+<li>Eşlenikte sanal birimin işareti değişir. A da karmaşık olabilir.\[\psi^*=A^*e^{-i\omega t}\]</li>
+<li>Üsleri topla. Ortak faz sadeleşir.\[\psi^*\psi=A^*A e^0=|A|^2\]</li>
+<li>Örnek bir karmaşık sayıda aynı hesabı yap.\[(3-4i)(3+4i)=9-16i^2=25\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[|\psi|^2=\psi^*\psi\]
+
+\[i^2=j^2=-1,\qquad e^{i\phi}=\cos\phi+i\sin\phi\]
+
+\[\psi=Ae^{i\omega t},\qquad\omega=2\pi f\]
+
+\[\psi^*=A^*e^{-i\omega t}\]
+
+\[\psi^*\psi=A^*A e^0=|A|^2\]
+
+\[(3-4i)(3+4i)=9-16i^2=25\]</pre></details>
+</details>
+<details class="fx" data-konu="not-85" data-simgeler="Δρψ" id="f-born" data-label="2. postulat · Aralık olasılığı · Bornsche Regel">
+<summary><span class="fxhead"><span class="fxref">04 / 2. postulat</span><strong>Aralık olasılığı · Bornsche Regel</strong></span>
+\[P(a\le x\le b)=\int_a^b|\psi(x,t)|^2\,dx\]<span class="fxexpand">4 adım</span></summary><ol>
+<li>Normalize edilmiş durumda Born kuralı konum yoğunluğunu tanımlar. Tek boyutta birimi uzunluğun tersidir.\[\rho(x,t)=|\psi(x,t)|^2\]</li>
+<li>Küçük bir aralığın olasılığını yoğunlukla aralık genişliğinin çarpımıyla yaklaşık hesapla.\[\Delta P_i\simeq\rho(x_i,t)\,\Delta x_i\]</li>
+<li>Aralıkları küçültüp katkıları topla.\[P=\lim_{\max\Delta x_i\to0}\sum_i\rho(x_i,t)\,\Delta x_i\]
+\[P=\int_a^b\rho(x,t)\,dx\]</li>
+<li>Tüm konumları kapsayan aralıkta bir parçacık bulma olasılığı birdir.\[\int_{-\infty}^{\infty}|\psi(x,t)|^2\,dx=1\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[P(a\le x\le b)=\int_a^b|\psi(x,t)|^2\,dx\]
+
+\[\rho(x,t)=|\psi(x,t)|^2\]
+
+\[\Delta P_i\simeq\rho(x_i,t)\,\Delta x_i\]
+
+\[P=\lim_{\max\Delta x_i\to0}\sum_i\rho(x_i,t)\,\Delta x_i\]
+
+\[P=\int_a^b\rho(x,t)\,dx\]
+
+\[\int_{-\infty}^{\infty}|\psi(x,t)|^2\,dx=1\]</pre></details>
+</details>
+<details class="fx" data-konu="belirsizlik" data-simgeler="ψ" id="f-norm" data-label="Tanım · Normalizasyon sabiti · Normierung">
+<summary><span class="fxhead"><span class="fxref">05 / Tanım</span><strong>Normalizasyon sabiti · Normierung</strong></span>
+\[|A|=\frac1{\sqrt{\int |u(x)|^2 dx}}\]<span class="fxexpand">3 adım</span></summary><ol>
+<li>Dalga fonksiyonunu sabit çarpan ile bilinen uzaysal biçimin çarpımı olarak yaz. İntegrali tüm tanım bölgesi üzerinde al.\[\psi(x)=A\,u(x)\]</li>
+<li>Sabit çarpan mutlak değer karesiyle integralin dışına çıkar.\[1=\int |Au|^2\,dx=|A|^2\int |u|^2\,dx\]</li>
+<li>İntegrale böl ve karekök al. Bu işlem için integral sonlu ve pozitif olmalı. Ortak fazı seçmek serbesttir.\[|A|^2=\left(\int|u|^2\,dx\right)^{-1}\]
+\[|A|=\frac{1}{\sqrt{\int|u|^2\,dx}}\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[|A|=\frac1{\sqrt{\int |u(x)|^2 dx}}\]
+
+\[\psi(x)=A\,u(x)\]
+
+\[1=\int |Au|^2\,dx=|A|^2\int |u|^2\,dx\]
+
+\[|A|^2=\left(\int|u|^2\,dx\right)^{-1}\]
+
+\[|A|=\frac{1}{\sqrt{\int|u|^2\,dx}}\]</pre></details>
+</details>
+</div>
+<div class="fxgroup" data-group="1"><h3>A1 · Ortalama ve belirsizlik</h3>
+<details class="fx" data-konu="not-15" data-simgeler="ρψ" id="f-ortalama" data-label="Slayt 17 · Konum ortalaması · Erwartungswert">
+<summary><span class="fxhead"><span class="fxref">06 / Slayt 17</span><strong>Konum ortalaması · Erwartungswert</strong></span>
+\[\langle x\rangle=\int x|\psi|^2\,dx\]<span class="fxexpand">3 adım</span></summary><ol>
+<li>Kesikli ölçümlerde konumları olasılıklarıyla ağırlıklandır.\[\bar x=\sum_i x_i P_i,\qquad\sum_iP_i=1\]</li>
+<li>Sürekli dağılımda her küçük aralığın ağırlığı yoğunluk çarpı genişliktir. Tüm konumlar üzerinden integral al.\[\bar x=\int_{-\infty}^{\infty}x\,\rho(x)\,dx\]
+\[\bar x=\int_{-\infty}^{\infty}\psi^*(x)\,x\,\psi(x)\,dx\]</li>
+<li>Karelerin ortalaması için aynı integralde x yerine karesini kullan.\[\langle x^2\rangle=\int x^2|\psi|^2\,dx\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[\langle x\rangle=\int x|\psi|^2\,dx\]
+
+\[\bar x=\sum_i x_i P_i,\qquad\sum_iP_i=1\]
+
+\[\bar x=\int_{-\infty}^{\infty}x\,\rho(x)\,dx\]
+
+\[\bar x=\int_{-\infty}^{\infty}\psi^*(x)\,x\,\psi(x)\,dx\]
+
+\[\langle x^2\rangle=\int x^2|\psi|^2\,dx\]</pre></details>
+</details>
+<details class="fx" data-konu="not-16" data-simgeler="Δρσψ" id="f-varyans" data-label="Slayt 17 · Varyans ve standart sapma · Ortsunschärfe">
+<summary><span class="fxhead"><span class="fxref">07 / Slayt 17</span><strong>Varyans ve standart sapma · Ortsunschärfe</strong></span>
+\[\Delta x=\sqrt{\langle x^2\rangle-\langle x\rangle^2}\]<span class="fxexpand">6 adım</span></summary><ol>
+<li>Ortalamaya uzaklığın karesini dağılım üzerinden topla.\[(\Delta x)^2=\int\psi^*(x)(\bar x-x)^2\psi(x)\,dx\]</li>
+<li>Parantezi aç. Ortalamanın integral değişkenine bağlı olmadığını hatırla.\[(\bar x-x)^2=\bar x^2-2\bar x x+x^2\]</li>
+<li>Üç integrali ayır.\[(\Delta x)^2=\bar x^2\int \rho\,dx-2\bar x\int x\rho\,dx+\int x^2\rho\,dx\]</li>
+<li>İlk integral normalizasyon nedeniyle bir, ikinci integral ortalama, üçüncüsü ikinci momenttir.\[(\Delta x)^2=\bar x^2-2\bar x\cdot\bar x+\langle x^2\rangle\]</li>
+<li>Sadeleştir. Varyansın birimi uzunluğun karesidir. Standart sapma için pozitif karekök al.\[\sigma_x^2=\langle x^2\rangle-\langle x\rangle^2\]
+\[\Delta x=\sigma_x=\sqrt{\langle x^2\rangle-\langle x\rangle^2}\]</li>
+<li>Örnek olarak eşit olasılıklı 2, 4 ve 6 nm konumlarını kullan.\[\bar x=\frac{2+4+6}{3}\,\mathrm{nm}=4\,\mathrm{nm}\]
+\[\langle x^2\rangle=\frac{4+16+36}{3}\,\mathrm{nm}^2\]
+\[\Delta x=\sqrt{\frac{56}{3}-16}\,\mathrm{nm}\simeq1{,}63\,\mathrm{nm}\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[\Delta x=\sqrt{\langle x^2\rangle-\langle x\rangle^2}\]
+
+\[(\Delta x)^2=\int\psi^*(x)(\bar x-x)^2\psi(x)\,dx\]
+
+\[(\bar x-x)^2=\bar x^2-2\bar x x+x^2\]
+
+\[(\Delta x)^2=\bar x^2\int \rho\,dx-2\bar x\int x\rho\,dx+\int x^2\rho\,dx\]
+
+\[(\Delta x)^2=\bar x^2-2\bar x\cdot\bar x+\langle x^2\rangle\]
+
+\[\sigma_x^2=\langle x^2\rangle-\langle x\rangle^2\]
+
+\[\Delta x=\sigma_x=\sqrt{\langle x^2\rangle-\langle x\rangle^2}\]
+
+\[\bar x=\frac{2+4+6}{3}\,\mathrm{nm}=4\,\mathrm{nm}\]
+
+\[\langle x^2\rangle=\frac{4+16+36}{3}\,\mathrm{nm}^2\]
+
+\[\Delta x=\sqrt{\frac{56}{3}-16}\,\mathrm{nm}\simeq1{,}63\,\mathrm{nm}\]</pre></details>
+</details>
+<details class="fx" data-konu="belirsizlik" data-simgeler="Δμπρσ" id="f-gauss" data-label="Deney modeli · Gauss eğrisinde yayılım · Gauß-Kurve">
+<summary><span class="fxhead"><span class="fxref">08 / Deney modeli</span><strong>Gauss eğrisinde yayılım · Gauß-Kurve</strong></span>
+\[\rho(x)=\frac{e^{-(x-\mu)^2/(2\sigma^2)}}{\sigma\sqrt{2\pi}}\]<span class="fxexpand">4 adım</span></summary><ol>
+<li>Ortalama merkezi, standart sapma genişliği belirler. Bu yoğunluk özel bir dağılımdır.\[\mu=\langle x\rangle,\qquad\sigma=\Delta x\]</li>
+<li>Standart değişkene geçince konum birimi sadeleşir.\[z=\frac{x-\mu}{\sigma},\qquad dx=\sigma\,dz\]</li>
+<li>Merkezin n standart sapma çevresindeki olasılığı hesapla.\[P_n=\frac{1}{\sqrt{2\pi}}\int_{-n}^{n}e^{-z^2/2}\,dz\]</li>
+<li>Sayısal integral ilk üç aralıkta şu sonuçları verir.\[P_1\simeq0{,}6827,\quad P_2\simeq0{,}9545,\quad P_3\simeq0{,}9973\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[\rho(x)=\frac{e^{-(x-\mu)^2/(2\sigma^2)}}{\sigma\sqrt{2\pi}}\]
+
+\[\mu=\langle x\rangle,\qquad\sigma=\Delta x\]
+
+\[z=\frac{x-\mu}{\sigma},\qquad dx=\sigma\,dz\]
+
+\[P_n=\frac{1}{\sqrt{2\pi}}\int_{-n}^{n}e^{-z^2/2}\,dz\]
+
+\[P_1\simeq0{,}6827,\quad P_2\simeq0{,}9545,\quad P_3\simeq0{,}9973\]</pre></details>
+</details>
+<details class="fx" data-konu="not-21" data-simgeler="Δπℏ" id="f-heisenberg" data-label="A1a · Konum ve momentum · Unschärferelation">
+<summary><span class="fxhead"><span class="fxref">09 / A1a</span><strong>Konum ve momentum · Unschärferelation</strong></span>
+\[\Delta x\,\Delta p_x\geq\frac{\hbar}{2}\]<span class="fxexpand">4 adım</span></summary><ol>
+<li>Föyde verilen temel sınır aynı doğrultudaki standart sapmalar içindir. İndirgenmiş Planck sabitini yerine yaz.\[\hbar=\frac{h}{2\pi},\quad \frac{\hbar}{2}=\frac{h}{4\pi}\]</li>
+<li>Konum belirsizliği pozitifken eşitsizliği ona böl.\[\Delta p_x\geq\frac{\hbar}{2\Delta x}\]</li>
+<li>Momentum ile dalga sayısı doğrusal ilişkilidir. Sabit çarpan standart sapmaya da yansır.\[p_x=\hbar k_x,\quad \Delta p_x=\hbar\Delta k_x\]</li>
+<li>Her iki taraftan aynı pozitif sabiti sadeleştir.\[\Delta x\,\hbar\Delta k_x\geq\frac{\hbar}{2}\]
+\[\Delta x\,\Delta k_x\geq\frac12\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[\Delta x\,\Delta p_x\geq\frac{\hbar}{2}\]
+
+\[\hbar=\frac{h}{2\pi},\quad \frac{\hbar}{2}=\frac{h}{4\pi}\]
+
+\[\Delta p_x\geq\frac{\hbar}{2\Delta x}\]
+
+\[p_x=\hbar k_x,\quad \Delta p_x=\hbar\Delta k_x\]
+
+\[\Delta x\,\hbar\Delta k_x\geq\frac{\hbar}{2}\]
+
+\[\Delta x\,\Delta k_x\geq\frac12\]</pre></details>
+</details>
+<details class="fx" data-konu="belirsizlik" data-simgeler="Δℏ" id="f-zaman" data-label="A1a · Enerji ve süre · Energie-Zeit-Unschärfe">
+<summary><span class="fxhead"><span class="fxref">10 / A1a</span><strong>Enerji ve süre · Energie-Zeit-Unschärfe</strong></span>
+\[\Delta W\,\Delta t\geq\frac{\hbar}{2}\]<span class="fxexpand">3 adım</span></summary><ol>
+<li>Föydeki bu yazımda süre, seçilen gözlenebilirin kayda değer değişim zamanıdır. Konum ölçümünün standart sapması gibi bir zaman operatörü varsayılmaz.</li>
+<li>Pozitif süreye bölünce enerji yayılımının alt sınırı çıkar.\[\Delta W\geq\frac{\hbar}{2\Delta t}\]</li>
+<li>Süreyi yarıya indirirsen alt sınır ikiye katlanır. Gerçek enerji yayılımı için tek başına eşitlik kullanma.</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[\Delta W\,\Delta t\geq\frac{\hbar}{2}\]
+
+\[\Delta W\geq\frac{\hbar}{2\Delta t}\]</pre></details>
+</details>
+<details class="fx" data-konu="not-27" data-simgeler="Δℏ" id="f-top" data-label="A1b · Futbol topu ve elektron · Messgenauigkeit">
+<summary><span class="fxhead"><span class="fxref">11 / A1b</span><strong>Futbol topu ve elektron · Messgenauigkeit</strong></span>
+\[\Delta x_{\min}=\frac{\hbar}{2m\Delta v}\]<span class="fxexpand">4 adım</span></summary><ol>
+<li>Tek bir yönde sabit kütle ve düşük hız varsay. Verilen hız hassasiyetini bu alıştırmada standart sapma olarak kullan.\[\Delta p=m\Delta v\]
+\[\Delta x\geq\frac{\hbar}{2\Delta p}\]</li>
+<li>Top için momentumun standart sapmasını hesapla.\[\Delta p=0{,}5\cdot0{,}001=5\cdot10^{-4}\,\mathrm{kg\,m/s}\]</li>
+<li>Alt sınırı hesapla. Bulduğun sayı ölçüm cihazının hatası değildir.\[\Delta x_{\min}\simeq\frac{1{,}055\cdot10^{-34}}{2\cdot5\cdot10^{-4}}\,\mathrm{m}\]
+\[\Delta x_{\min}\simeq1{,}055\cdot10^{-31}\,\mathrm{m}\]</li>
+<li>Aynı hız belirsizliğinde yalnızca kütleyi elektron kütlesiyle değiştir.\[\Delta x_{\min}=\frac{1{,}055\cdot10^{-34}}{2(9{,}109\cdot10^{-31})(10^{-3})}\,\mathrm{m}\]
+\[\Delta x_{\min}\simeq5{,}79\cdot10^{-2}\,\mathrm{m}\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[\Delta x_{\min}=\frac{\hbar}{2m\Delta v}\]
+
+\[\Delta p=m\Delta v\]
+
+\[\Delta x\geq\frac{\hbar}{2\Delta p}\]
+
+\[\Delta p=0{,}5\cdot0{,}001=5\cdot10^{-4}\,\mathrm{kg\,m/s}\]
+
+\[\Delta x_{\min}\simeq\frac{1{,}055\cdot10^{-34}}{2\cdot5\cdot10^{-4}}\,\mathrm{m}\]
+
+\[\Delta x_{\min}\simeq1{,}055\cdot10^{-31}\,\mathrm{m}\]
+
+\[\Delta x_{\min}=\frac{1{,}055\cdot10^{-34}}{2(9{,}109\cdot10^{-31})(10^{-3})}\,\mathrm{m}\]
+
+\[\Delta x_{\min}\simeq5{,}79\cdot10^{-2}\,\mathrm{m}\]</pre></details>
+</details>
+</div>
+<div class="fxgroup" data-group="2"><h3>Dalga ve foton · Enerji birimleri</h3>
+<details class="fx" data-konu="not-31" data-simgeler="λπℏ" id="f-broglie" data-label="Slayt 19 · Momentum ve dalga boyu · De Broglie">
+<summary><span class="fxhead"><span class="fxref">12 / Slayt 19</span><strong>Momentum ve dalga boyu · De Broglie</strong></span>
+\[p=\hbar k=\frac{h}{\lambda}\]<span class="fxexpand">4 adım</span></summary><ol>
+<li>Bir tam dalga boyunda faz 2π radyan değişir. De Broglie bağıntısı momentumun büyüklüğünü dalga sayısına bağlar.\[k=\frac{2\pi}{\lambda},\qquad \hbar=\frac{h}{2\pi}\]</li>
+<li>Tanımları çarp. 2π çarpanları sadeleşir.\[p=\frac{h}{2\pi}\frac{2\pi}{\lambda}=\frac h\lambda\]</li>
+<li>Düşük hızlı, kütleli bir parçacık için klasik momentumu yerine yaz. Foton için bu son adımı kullanma.\[\lambda=\frac hp\simeq\frac h{mv}\]</li>
+<li>20 m/s hızdaki top ve elektron için kütleleri ayrı ayrı yerine koy.\[\lambda_{\mathrm{top}}=\frac{6{,}626\cdot10^{-34}}{0{,}5\cdot20}\,\mathrm{m}\]
+\[\lambda_{\mathrm{top}}\simeq6{,}63\cdot10^{-35}\,\mathrm{m}\]
+\[\lambda_e=\frac{6{,}626\cdot10^{-34}}{9{,}109\cdot10^{-31}\cdot20}\,\mathrm{m}\]
+\[\lambda_e\simeq3{,}64\cdot10^{-5}\,\mathrm{m}\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[p=\hbar k=\frac{h}{\lambda}\]
+
+\[k=\frac{2\pi}{\lambda},\qquad \hbar=\frac{h}{2\pi}\]
+
+\[p=\frac{h}{2\pi}\frac{2\pi}{\lambda}=\frac h\lambda\]
+
+\[\lambda=\frac hp\simeq\frac h{mv}\]
+
+\[\lambda_{\mathrm{top}}=\frac{6{,}626\cdot10^{-34}}{0{,}5\cdot20}\,\mathrm{m}\]
+
+\[\lambda_{\mathrm{top}}\simeq6{,}63\cdot10^{-35}\,\mathrm{m}\]
+
+\[\lambda_e=\frac{6{,}626\cdot10^{-34}}{9{,}109\cdot10^{-31}\cdot20}\,\mathrm{m}\]
+
+\[\lambda_e\simeq3{,}64\cdot10^{-5}\,\mathrm{m}\]</pre></details>
+</details>
+<details class="fx" data-konu="not-37" data-simgeler="γλπωℏ" id="f-foton" data-label="A2a · Işık hızı ve foton enerjisi · Frequenz">
+<summary><span class="fxhead"><span class="fxref">13 / A2a</span><strong>Işık hızı ve foton enerjisi · Frequenz</strong></span>
+\[W_\gamma=hf=\frac{hc}{\lambda}\]<span class="fxexpand">3 adım</span></summary><ol>
+<li>Bir periyotta dalga bir dalga boyu kadar ilerler. Boşlukta dalga hızı c’dir.\[T=\frac1f,\quad c=\frac{\lambda}{T}=\lambda f\]
+\[f=\frac{c}{\lambda}\]</li>
+<li>Planck–Einstein bağıntısı tek foton enerjisini frekansla ilişkilendirir. Açısal frekansla da yazabilirsin.\[W_\gamma=hf=\frac{h}{2\pi}(2\pi f)=\hbar\omega\]</li>
+<li>Görünür bölgenin föydeki yaklaşık sınırlarını metreye çevir.\[f_{400}=\frac{3\cdot10^8}{400\cdot10^{-9}}\,\mathrm{Hz}\]
+\[f_{400}=7{,}50\cdot10^{14}\,\mathrm{Hz}\]
+\[f_{800}=\frac{3\cdot10^8}{800\cdot10^{-9}}\,\mathrm{Hz}\]
+\[f_{800}=3{,}75\cdot10^{14}\,\mathrm{Hz}\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[W_\gamma=hf=\frac{hc}{\lambda}\]
+
+\[T=\frac1f,\quad c=\frac{\lambda}{T}=\lambda f\]
+
+\[f=\frac{c}{\lambda}\]
+
+\[W_\gamma=hf=\frac{h}{2\pi}(2\pi f)=\hbar\omega\]
+
+\[f_{400}=\frac{3\cdot10^8}{400\cdot10^{-9}}\,\mathrm{Hz}\]
+
+\[f_{400}=7{,}50\cdot10^{14}\,\mathrm{Hz}\]
+
+\[f_{800}=\frac{3\cdot10^8}{800\cdot10^{-9}}\,\mathrm{Hz}\]
+
+\[f_{800}=3{,}75\cdot10^{14}\,\mathrm{Hz}\]</pre></details>
+</details>
+<details class="fx" data-konu="fotoelektrik" data-simgeler="Δ" id="f-ev" data-label="A2b · Joule ve elektronvolt · Elementarladung">
+<summary><span class="fxhead"><span class="fxref">14 / A2b</span><strong>Joule ve elektronvolt · Elementarladung</strong></span>
+\[1\,\mathrm{eV}=1{,}602176634\cdot10^{-19}\,\mathrm J\]<span class="fxexpand">4 adım</span></summary><ol>
+<li>Elektriksel potansiyel enerji değişimi yük ile potansiyel farkının çarpımıdır. Elektronun yükü negatiftir.\[\Delta W_{\mathrm{pot}}=q\Delta V,\quad q_e=-e\]</li>
+<li>Hızlandırıcı gerilim boyunca kazanılan kinetik enerjinin büyüklüğünü yaz.\[\Delta W_{\mathrm{kin}}=e\,|U|\]</li>
+<li>Gerilimi bir volt seç. Coulomb ile volt çarpımı joule verir.\[1\,\mathrm{eV}=e\cdot1\,\mathrm V\]</li>
+<li>Joule değerini dönüştürme katsayısına böl. Ters işlemde çarp.\[W[\mathrm{eV}]=\frac{W[\mathrm J]}{1{,}602176634\cdot10^{-19}}\]
+\[1\,\mathrm J\simeq6{,}2415\cdot10^{18}\,\mathrm{eV}\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[1\,\mathrm{eV}=1{,}602176634\cdot10^{-19}\,\mathrm J\]
+
+\[\Delta W_{\mathrm{pot}}=q\Delta V,\quad q_e=-e\]
+
+\[\Delta W_{\mathrm{kin}}=e\,|U|\]
+
+\[1\,\mathrm{eV}=e\cdot1\,\mathrm V\]
+
+\[W[\mathrm{eV}]=\frac{W[\mathrm J]}{1{,}602176634\cdot10^{-19}}\]
+
+\[1\,\mathrm J\simeq6{,}2415\cdot10^{18}\,\mathrm{eV}\]</pre></details>
+</details>
+<details class="fx" data-konu="fotoelektrik" data-simgeler="γλ" id="f-kisa" data-label="Birim dönüşümü · 1240 kestirmesi nereden gelir?">
+<summary><span class="fxhead"><span class="fxref">15 / Birim dönüşümü</span><strong>1240 kestirmesi nereden gelir?</strong></span>
+\[W_\gamma[\mathrm{eV}]\simeq\frac{1240}{\lambda[\mathrm{nm}]}\]<span class="fxexpand">3 adım</span></summary><ol>
+<li>Planck sabiti ile ışık hızını SI birimlerinde çarp.\[hc\simeq1{,}98645\cdot10^{-25}\,\mathrm{J\,m}\]</li>
+<li>Joule’ü elektronvolta çevir. Metreyi nanometreye çevirmek için bir milyarla çarp.\[hc\simeq\frac{1{,}98645\cdot10^{-25}\cdot10^9}{1{,}60218\cdot10^{-19}}\,\mathrm{eV\,nm}\]
+\[hc\simeq1239{,}84\,\mathrm{eV\,nm}\]</li>
+<li>Dalga boyunu nanometre cinsinden yazınca birim sadeleşir.\[W_\gamma(400\,\mathrm{nm})\simeq\frac{1240}{400}\,\mathrm{eV}=3{,}10\,\mathrm{eV}\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[W_\gamma[\mathrm{eV}]\simeq\frac{1240}{\lambda[\mathrm{nm}]}\]
+
+\[hc\simeq1{,}98645\cdot10^{-25}\,\mathrm{J\,m}\]
+
+\[hc\simeq\frac{1{,}98645\cdot10^{-25}\cdot10^9}{1{,}60218\cdot10^{-19}}\,\mathrm{eV\,nm}\]
+
+\[hc\simeq1239{,}84\,\mathrm{eV\,nm}\]
+
+\[W_\gamma(400\,\mathrm{nm})\simeq\frac{1240}{400}\,\mathrm{eV}=3{,}10\,\mathrm{eV}\]</pre></details>
+</details>
+<details class="fx" data-konu="fotoelektrik" data-simgeler="γλ" id="f-radyo" data-label="A2b · Radyo, UKW ve Röntgen · Energiequanten">
+<summary><span class="fxhead"><span class="fxref">16 / A2b</span><strong>Radyo, UKW ve Röntgen · Energiequanten</strong></span>
+\[\lambda\longrightarrow f\longrightarrow W_\gamma\]<span class="fxexpand">4 adım</span></summary><ol>
+<li>Radyo dalgasında verilen metre değerini doğrudan kullan.\[f=\frac{3\cdot10^8}{1000}\,\mathrm{Hz}=300\,\mathrm{kHz}\]
+\[W_\gamma\simeq(6{,}626\cdot10^{-34})(3\cdot10^5)\,\mathrm J\]
+\[W_\gamma\simeq1{,}99\cdot10^{-28}\,\mathrm J\simeq1{,}24\cdot10^{-9}\,\mathrm{eV}\]</li>
+<li>UKW için aynı hesabı üç metreyle tekrarla.\[f=\frac{3\cdot10^8}{3}\,\mathrm{Hz}=100\,\mathrm{MHz}\]
+\[W_\gamma\simeq6{,}63\cdot10^{-26}\,\mathrm J\simeq4{,}14\cdot10^{-7}\,\mathrm{eV}\]</li>
+<li>Yumuşak X ışınında negatif üs paydada yer alır.\[f=\frac{3\cdot10^8}{10^{-8}}\,\mathrm{Hz}=3\cdot10^{16}\,\mathrm{Hz}\]
+\[W_\gamma\simeq1{,}99\cdot10^{-17}\,\mathrm J\simeq124\,\mathrm{eV}\]</li>
+<li>Ara basamakta yuvarlama yaparsan slayttaki 124,21 eV gibi küçük farklar oluşabilir.</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[\lambda\longrightarrow f\longrightarrow W_\gamma\]
+
+\[f=\frac{3\cdot10^8}{1000}\,\mathrm{Hz}=300\,\mathrm{kHz}\]
+
+\[W_\gamma\simeq(6{,}626\cdot10^{-34})(3\cdot10^5)\,\mathrm J\]
+
+\[W_\gamma\simeq1{,}99\cdot10^{-28}\,\mathrm J\simeq1{,}24\cdot10^{-9}\,\mathrm{eV}\]
+
+\[f=\frac{3\cdot10^8}{3}\,\mathrm{Hz}=100\,\mathrm{MHz}\]
+
+\[W_\gamma\simeq6{,}63\cdot10^{-26}\,\mathrm J\simeq4{,}14\cdot10^{-7}\,\mathrm{eV}\]
+
+\[f=\frac{3\cdot10^8}{10^{-8}}\,\mathrm{Hz}=3\cdot10^{16}\,\mathrm{Hz}\]
+
+\[W_\gamma\simeq1{,}99\cdot10^{-17}\,\mathrm J\simeq124\,\mathrm{eV}\]</pre></details>
+</details>
+</div>
+<div class="fxgroup" data-group="3"><h3>A2 · Fotoelektrik olay</h3>
+<details class="fx" data-konu="not-44" data-simgeler="γλ" id="f-foto" data-label="Enerji korunumu · Çıkış işi ve kinetik enerji · Austrittsarbeit">
+<summary><span class="fxhead"><span class="fxref">17 / Enerji korunumu</span><strong>Çıkış işi ve kinetik enerji · Austrittsarbeit</strong></span>
+\[W_{\mathrm{kin,max}}=hf-W_a\]<span class="fxexpand">4 adım</span></summary><ol>
+<li>Bir foton bir elektrona enerji aktarır. Yüzeyden çıkabilmek için gereken minimum enerji çıkış işidir.\[W_\gamma\ge W_a\]</li>
+<li>Enerji kaybı yaşamayan en hızlı elektron için başlangıç enerjisini iki parçaya ayır.\[W_\gamma=W_a+W_{\mathrm{kin,max}}\]</li>
+<li>Çıkış işini iki taraftan çıkar. Foton enerjisini dalga boyuyla ifade et.\[W_{\mathrm{kin,max}}=\frac{hc}{\lambda}-W_a\]</li>
+<li>Sağ taraf negatif çıkarsa tek fotonlu olayda elektron çıkmaz. Negatif kinetik enerji veya hayalî hız yazma.</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[W_{\mathrm{kin,max}}=hf-W_a\]
+
+\[W_\gamma\ge W_a\]
+
+\[W_\gamma=W_a+W_{\mathrm{kin,max}}\]
+
+\[W_{\mathrm{kin,max}}=\frac{hc}{\lambda}-W_a\]</pre></details>
+</details>
+<details class="fx" data-konu="not-47" data-simgeler="λ" id="f-esik" data-label="A2c₁ · Minimum frekans ve maksimum dalga boyu">
+<summary><span class="fxhead"><span class="fxref">18 / A2c₁</span><strong>Minimum frekans ve maksimum dalga boyu</strong></span>
+\[f_g=\frac{W_a}{h},\qquad\lambda_g=\frac{hc}{W_a}\]<span class="fxexpand">5 adım</span></summary><ol>
+<li>Eşik koşulunda (Grenzbedingung) en yüksek kinetik enerji sıfır olur.\[hf_g=W_a,\qquad f_g=\frac{W_a}{h}\]</li>
+<li>Potasyumun çıkış işini joule’e çevir.\[W_a=2{,}25\cdot1{,}602\cdot10^{-19}\,\mathrm J\]
+\[W_a\simeq3{,}6045\cdot10^{-19}\,\mathrm J\]</li>
+<li>Joule-saniye cinsinden Planck sabitine böl.\[f_g=\frac{3{,}6045\cdot10^{-19}}{6{,}626\cdot10^{-34}}\,\mathrm{Hz}\]
+\[f_g\simeq5{,}44\cdot10^{14}\,\mathrm{Hz}\]</li>
+<li>Föydeki yuvarlanmış c ve frekansla eşik dalga boyunu bul.\[\lambda_g=\frac{c}{f_g}\simeq\frac{3\cdot10^8}{5{,}44\cdot10^{14}}\,\mathrm{m}\]
+\[\lambda_g\simeq551{,}5\,\mathrm{nm}\]</li>
+<li>Frekansın alt sınırı dalga boyunun üst sınırına karşılık gelir.\[f\ge f_g\quad\Longleftrightarrow\quad\lambda\le\lambda_g\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[f_g=\frac{W_a}{h},\qquad\lambda_g=\frac{hc}{W_a}\]
+
+\[hf_g=W_a,\qquad f_g=\frac{W_a}{h}\]
+
+\[W_a=2{,}25\cdot1{,}602\cdot10^{-19}\,\mathrm J\]
+
+\[W_a\simeq3{,}6045\cdot10^{-19}\,\mathrm J\]
+
+\[f_g=\frac{3{,}6045\cdot10^{-19}}{6{,}626\cdot10^{-34}}\,\mathrm{Hz}\]
+
+\[f_g\simeq5{,}44\cdot10^{14}\,\mathrm{Hz}\]
+
+\[\lambda_g=\frac{c}{f_g}\simeq\frac{3\cdot10^8}{5{,}44\cdot10^{14}}\,\mathrm{m}\]
+
+\[\lambda_g\simeq551{,}5\,\mathrm{nm}\]
+
+\[f\ge f_g\quad\Longleftrightarrow\quad\lambda\le\lambda_g\]</pre></details>
+</details>
+<details class="fx" data-konu="not-50" data-simgeler="γλ" id="f-hiz" data-label="A2c₂ · En hızlı elektronlar · Schnellste Elektronen">
+<summary><span class="fxhead"><span class="fxref">19 / A2c₂</span><strong>En hızlı elektronlar · Schnellste Elektronen</strong></span>
+\[v_{\max}=\sqrt{\frac{2}{m_e}\left(\frac{hc}{\lambda}-W_a\right)}\]<span class="fxexpand">4 adım</span></summary><ol>
+<li>Elektron ışık hızına kıyasla yavaşsa klasik kinetik enerji bağıntısını kullan.\[\frac{hc}{\lambda}=W_a+\frac12 m_e v_{\max}^2\]</li>
+<li>Çıkış işini çıkar. İkiyle çarpıp elektron kütlesine böl.\[v_{\max}^2=\frac{2}{m_e}\left(\frac{hc}{\lambda}-W_a\right)\]</li>
+<li>Potasyum ve 100 nm için önce foton enerjisini, sonra kalan enerjiyi bul.\[W_\gamma\simeq\frac{1240}{100}\,\mathrm{eV}=12{,}40\,\mathrm{eV}\]
+\[W_{\mathrm{kin,max}}=(12{,}40-2{,}25)\,\mathrm{eV}=10{,}15\,\mathrm{eV}\]</li>
+<li>Kütleyi kilogram aldığın için enerjiyi joule’e çevir ve pozitif karekökü al.\[v_{\max}\simeq\sqrt{\frac{2\cdot10{,}15\cdot1{,}602\cdot10^{-19}}{9{,}109\cdot10^{-31}}}\,\mathrm{m/s}\]
+\[v_{\max}\simeq1{,}89\cdot10^6\,\mathrm{m/s}\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[v_{\max}=\sqrt{\frac{2}{m_e}\left(\frac{hc}{\lambda}-W_a\right)}\]
+
+\[\frac{hc}{\lambda}=W_a+\frac12 m_e v_{\max}^2\]
+
+\[v_{\max}^2=\frac{2}{m_e}\left(\frac{hc}{\lambda}-W_a\right)\]
+
+\[W_\gamma\simeq\frac{1240}{100}\,\mathrm{eV}=12{,}40\,\mathrm{eV}\]
+
+\[W_{\mathrm{kin,max}}=(12{,}40-2{,}25)\,\mathrm{eV}=10{,}15\,\mathrm{eV}\]
+
+\[v_{\max}\simeq\sqrt{\frac{2\cdot10{,}15\cdot1{,}602\cdot10^{-19}}{9{,}109\cdot10^{-31}}}\,\mathrm{m/s}\]
+
+\[v_{\max}\simeq1{,}89\cdot10^6\,\mathrm{m/s}\]</pre></details>
+</details>
+<details class="fx" data-konu="fotoelektrik" data-simgeler="γλ" id="f-oran" data-label="A2c₂ · Dalga boyu yarıya inince hız neden iki katına çıkmaz?">
+<summary><span class="fxhead"><span class="fxref">20 / A2c₂</span><strong>Dalga boyu yarıya inince hız neden iki katına çıkmaz?</strong></span>
+\[\frac{v_2}{v_1}=\sqrt{\frac{2W_\gamma-W_a}{W_\gamma-W_a}}\]<span class="fxexpand">4 adım</span></summary><ol>
+<li>İlk ışının foton enerjisini Wγ ile göster. Dalga boyu yarıya inince foton enerjisi iki katına çıkar.\[\lambda_2=\lambda_1/2,\qquad W_{\gamma,2}=2W_{\gamma,1}\]</li>
+<li>Her iki hızın karesini yaz. Bölünce ortak çarpanlar sadeleşir. İlk fotonun enerjisi eşik değerini aşmalı.\[v_1^2=\frac{2}{m_e}(W_\gamma-W_a)\]
+\[v_2^2=\frac{2}{m_e}(2W_\gamma-W_a)\]
+\[\frac{v_2^2}{v_1^2}=\frac{2W_\gamma-W_a}{W_\gamma-W_a}\]</li>
+<li>50 nm için aynı çıkış işini kullan.\[W_{\mathrm{kin,2}}=(24{,}80-2{,}25)\,\mathrm{eV}=22{,}55\,\mathrm{eV}\]
+\[v_2\simeq2{,}82\cdot10^6\,\mathrm{m/s}\]</li>
+<li>Hızların oranında kütle ve birim dönüşümü sadeleşir.\[\frac{v_2}{v_1}=\sqrt{\frac{22{,}55}{10{,}15}}\simeq1{,}49\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[\frac{v_2}{v_1}=\sqrt{\frac{2W_\gamma-W_a}{W_\gamma-W_a}}\]
+
+\[\lambda_2=\lambda_1/2,\qquad W_{\gamma,2}=2W_{\gamma,1}\]
+
+\[v_1^2=\frac{2}{m_e}(W_\gamma-W_a)\]
+
+\[v_2^2=\frac{2}{m_e}(2W_\gamma-W_a)\]
+
+\[\frac{v_2^2}{v_1^2}=\frac{2W_\gamma-W_a}{W_\gamma-W_a}\]
+
+\[W_{\mathrm{kin,2}}=(24{,}80-2{,}25)\,\mathrm{eV}=22{,}55\,\mathrm{eV}\]
+
+\[v_2\simeq2{,}82\cdot10^6\,\mathrm{m/s}\]
+
+\[\frac{v_2}{v_1}=\sqrt{\frac{22{,}55}{10{,}15}}\simeq1{,}49\]</pre></details>
+</details>
+<details class="fx" data-konu="fotoelektrik" data-simgeler="γλ" id="f-durdurma" data-label="A2d · Durdurma gerilimi · Gegenspannung">
+<summary><span class="fxhead"><span class="fxref">21 / A2d</span><strong>Durdurma gerilimi · Gegenspannung</strong></span>
+\[|U_{\mathrm{stop}}|=\frac{hc/\lambda-W_a}{e}\]<span class="fxexpand">4 adım</span></summary><ol>
+<li>Elektron anoda doğru yavaşlarken kinetik enerjisini potansiyel enerjiye dönüştürür. Sınırda en hızlı elektron da durur.\[e|U_{\mathrm{stop}}|=W_{\mathrm{kin,max}}\]</li>
+<li>Magnezyum ve 302 nm için fotonun enerjisini hesapla.\[W_\gamma\simeq\frac{1240}{302}\,\mathrm{eV}\simeq4{,}11\,\mathrm{eV}\]
+\[W_{\mathrm{kin,max}}\simeq(4{,}11-3{,}70)\,\mathrm{eV}\]
+\[|U_{\mathrm{stop}}|=\frac{hc/\lambda-W_a}{e}\]</li>
+<li>Bir elektron için eV’deki sayısal değer ile volt cinsinden gerilim büyüklüğü aynıdır.\[|U_{\mathrm{stop}}|\simeq0{,}41\,\mathrm V\]</li>
+<li>Anodu katoda göre negatif yap. İşareti bu potansiyel farkı tanımına göre yerleştir.\[V_{\mathrm{anot}}-V_{\mathrm{katot}}\simeq-0{,}41\,\mathrm V\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[|U_{\mathrm{stop}}|=\frac{hc/\lambda-W_a}{e}\]
+
+\[e|U_{\mathrm{stop}}|=W_{\mathrm{kin,max}}\]
+
+\[W_\gamma\simeq\frac{1240}{302}\,\mathrm{eV}\simeq4{,}11\,\mathrm{eV}\]
+
+\[W_{\mathrm{kin,max}}\simeq(4{,}11-3{,}70)\,\mathrm{eV}\]
+
+\[|U_{\mathrm{stop}}|\simeq0{,}41\,\mathrm V\]
+
+\[V_{\mathrm{anot}}-V_{\mathrm{katot}}\simeq-0{,}41\,\mathrm V\]</pre></details>
+</details>
+<details class="fx" data-konu="not-55" data-simgeler="γλ" id="f-film" data-label="A2e · Alan ve foton sayısı · Belichtung">
+<summary><span class="fxhead"><span class="fxref">22 / A2e</span><strong>Alan ve foton sayısı · Belichtung</strong></span>
+\[N=\frac{SA}{W_\gamma}=\frac{SA\lambda}{hc}\]<span class="fxexpand">4 adım</span></summary><ol>
+<li>S birim alan başına enerjidir. Uzunluk dönüşümünün karesini al.\[A=1\,\mathrm{mm}^2=(10^{-3}\,\mathrm{m})^2=10^{-6}\,\mathrm{m}^2\]</li>
+<li>Toplam enerji için birim alan başına enerjiyi alanla çarp.\[W_{\mathrm{toplam}}=SA=10^{-6}\cdot10^{-6}\,\mathrm J=10^{-12}\,\mathrm J\]</li>
+<li>550 nm’de tek bir fotonun enerjisini joule cinsinden hesapla.\[W_\gamma=\frac{(6{,}626\cdot10^{-34})(3\cdot10^8)}{550\cdot10^{-9}}\,\mathrm J\]
+\[W_\gamma\simeq3{,}61\cdot10^{-19}\,\mathrm J\]</li>
+<li>Tüm fotonlar aynı enerjiyi taşıdığından toplamı tek foton enerjisine böl.\[N W_\gamma=SA\]
+\[N\simeq\frac{10^{-12}}{3{,}61\cdot10^{-19}}\simeq2{,}77\cdot10^6\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[N=\frac{SA}{W_\gamma}=\frac{SA\lambda}{hc}\]
+
+\[A=1\,\mathrm{mm}^2=(10^{-3}\,\mathrm{m})^2=10^{-6}\,\mathrm{m}^2\]
+
+\[W_{\mathrm{toplam}}=SA=10^{-6}\cdot10^{-6}\,\mathrm J=10^{-12}\,\mathrm J\]
+
+\[W_\gamma=\frac{(6{,}626\cdot10^{-34})(3\cdot10^8)}{550\cdot10^{-9}}\,\mathrm J\]
+
+\[W_\gamma\simeq3{,}61\cdot10^{-19}\,\mathrm J\]
+
+\[N W_\gamma=SA\]
+
+\[N\simeq\frac{10^{-12}}{3{,}61\cdot10^{-19}}\simeq2{,}77\cdot10^6\]</pre></details>
+</details>
+</div>
+<div class="fxgroup" data-group="4"><h3>A3 · Çift yarık ve girişim</h3>
+<details class="fx" data-konu="not-61" data-simgeler="Δφ" id="f-girisim" data-label="A3a · İki dalganın toplam şiddeti · Interferenz">
+<summary><span class="fxhead"><span class="fxref">23 / A3a</span><strong>İki dalganın toplam şiddeti · Interferenz</strong></span>
+\[I_{12}=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\varphi\]<span class="fxexpand">4 adım</span></summary><ol>
+<li>Orantı katsayısını bir seç. Tek yarık şiddetlerini karmaşık genliklerin mutlak değer karelerinden bul.\[a_j=\sqrt{I_j}e^{i\varphi_j},\qquad I_j=|a_j|^2\]</li>
+<li>İki yarık açıkken genlikleri topla. Eşlenikle çarp.\[I_{12}=|a_1+a_2|^2\]
+\[I_{12}=(a_1^*+a_2^*)(a_1+a_2)\]
+\[I_{12}=I_1+I_2+a_1^*a_2+a_2^*a_1\]</li>
+<li>Son iki terim birbirinin eşleniğidir. Euler bağıntısından kosinüs elde edilir.\[\Delta\varphi=\varphi_2-\varphi_1\]
+\[a_1^*a_2+a_2^*a_1=\sqrt{I_1I_2}(e^{i\Delta\varphi}+e^{-i\Delta\varphi})\]
+\[a_1^*a_2+a_2^*a_1=2\sqrt{I_1 I_2}\cos\Delta\varphi\]</li>
+<li>Genlik büyüklükleri 2 ise tek tek şiddetler 4 olur. Faz farkını değiştir.\[I_{\max}=|2+2|^2=16,\qquad I_{\min}=|2-2|^2=0\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[I_{12}=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\varphi\]
+
+\[a_j=\sqrt{I_j}e^{i\varphi_j},\qquad I_j=|a_j|^2\]
+
+\[I_{12}=|a_1+a_2|^2\]
+
+\[I_{12}=(a_1^*+a_2^*)(a_1+a_2)\]
+
+\[I_{12}=I_1+I_2+a_1^*a_2+a_2^*a_1\]
+
+\[\Delta\varphi=\varphi_2-\varphi_1\]
+
+\[a_1^*a_2+a_2^*a_1=\sqrt{I_1I_2}(e^{i\Delta\varphi}+e^{-i\Delta\varphi})\]
+
+\[a_1^*a_2+a_2^*a_1=2\sqrt{I_1 I_2}\cos\Delta\varphi\]
+
+\[I_{\max}=|2+2|^2=16,\qquad I_{\min}=|2-2|^2=0\]</pre></details>
+</details>
+<details class="fx" data-konu="cift-yarik" data-simgeler="Δλπφ" id="f-faz" data-label="Slayt 34 · Yol farkı ve faz · Gangunterschied">
+<summary><span class="fxhead"><span class="fxref">24 / Slayt 34</span><strong>Yol farkı ve faz · Gangunterschied</strong></span>
+\[|\Delta\varphi|=\frac{2\pi}{\lambda}\Delta\ell\]<span class="fxexpand">4 adım</span></summary><ol>
+<li>Yarıklara dik gelen düzlem dalga iki açıklığı aynı fazda besler. Bir dalga boyu ek yol tam bir salınımdır.\[\Delta\ell=|\ell'-\ell''|,\quad |\Delta\varphi|=k\Delta\ell\]</li>
+<li>Yapıcı girişimde kosinüs birdir. Tam dalga boylarını say.\[|\Delta\varphi|=2n\pi\quad\Rightarrow\quad\Delta\ell=n\lambda\]</li>
+<li>Yıkıcı girişimde kosinüs eksi birdir. Eşit genliklerde tam sönme olur.\[|\Delta\varphi|=(2n+1)\pi\]
+\[\Delta\ell=\left(n+\frac12\right)\lambda\]</li>
+<li>Burada n sıfırdan başlar. Föyde yarım dalgalar sayıldığında çift m maksimum, tek m minimum anlamına gelir.\[\Delta\ell=m\frac{\lambda}{2},\qquad m=0,1,2,\ldots\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[|\Delta\varphi|=\frac{2\pi}{\lambda}\Delta\ell\]
+
+\[\Delta\ell=|\ell'-\ell''|,\quad |\Delta\varphi|=k\Delta\ell\]
+
+\[|\Delta\varphi|=2n\pi\quad\Rightarrow\quad\Delta\ell=n\lambda\]
+
+\[|\Delta\varphi|=(2n+1)\pi\]
+
+\[\Delta\ell=\left(n+\frac12\right)\lambda\]
+
+\[\Delta\ell=m\frac{\lambda}{2},\qquad m=0,1,2,\ldots\]</pre></details>
+</details>
+<details class="fx" data-konu="not-67" data-simgeler="Δ" id="f-pisagor" data-label="A3b · 1. yol · Yol farkını tam hesapla · Mathematischer Ansatz">
+<summary><span class="fxhead"><span class="fxref">25 / A3b · 1. yol</span><strong>Yol farkını tam hesapla · Mathematischer Ansatz</strong></span>
+\[\Delta\ell=\frac{2|x|d}{\ell'+\ell''}\]<span class="fxexpand">4 adım</span></summary><ol>
+<li>Merkezi referans al. İki yarık merkezinin koordinatları artı ve eksi d/2 olduğundan dik üçgenlere Pisagor uygula.\[\ell'=\sqrt{L^2+(x+d/2)^2}\]
+\[\ell''=\sqrt{L^2+(x-d/2)^2}\]</li>
+<li>Kök farkını eşleniğiyle genişlet. Pay iki karenin farkıdır.\[\Delta\ell=\frac{|(\ell')^2-(\ell'')^2|}{\ell'+\ell''}\]</li>
+<li>L kare terimleri birbirini götürür. Kalan parantezleri aç.\[(x+d/2)^2=x^2+xd+d^2/4\]
+\[(x-d/2)^2=x^2-xd+d^2/4\]
+\[(\ell')^2-(\ell'')^2=2xd\]</li>
+<li>Henüz yaklaşım yapmadık. Şimdi hem x hem d, L’ye göre küçükse her iki yolun toplamını yaklaşık 2L al.\[\Delta\ell\simeq\frac{2|x|d}{2L}=\frac{|x|d}{L}\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[\Delta\ell=\frac{2|x|d}{\ell'+\ell''}\]
+
+\[\ell'=\sqrt{L^2+(x+d/2)^2}\]
+
+\[\ell''=\sqrt{L^2+(x-d/2)^2}\]
+
+\[\Delta\ell=\frac{|(\ell')^2-(\ell'')^2|}{\ell'+\ell''}\]
+
+\[(x+d/2)^2=x^2+xd+d^2/4\]
+
+\[(x-d/2)^2=x^2-xd+d^2/4\]
+
+\[(\ell')^2-(\ell'')^2=2xd\]
+
+\[\Delta\ell\simeq\frac{2|x|d}{2L}=\frac{|x|d}{L}\]</pre></details>
+</details>
+<details class="fx" data-konu="cift-yarik" data-simgeler="Δα" id="f-geometri" data-label="A3b · 2. yol · Paralel ışın ve küçük açı yaklaşımları · Geometrischer Ansatz">
+<summary><span class="fxhead"><span class="fxref">26 / A3b · 2. yol</span><strong>Paralel ışın ve küçük açı yaklaşımları · Geometrischer Ansatz</strong></span>
+\[|x|\simeq\frac{L\Delta\ell}{d}\]<span class="fxexpand">4 adım</span></summary><ol>
+<li>Birinci yaklaşımda perde çok uzaktadır. İki yarıktan aynı noktaya giden ışınları yarıkların yanında yaklaşık paralel al.\[L\gg d,\qquad\Delta\ell\simeq d|\sin\alpha|\]</li>
+<li>Büyük üçgende karşı kenarı komşu kenara böl. Bu adım geometrik özdeşliktir.\[\tan\alpha=\frac{x}{L}\]</li>
+<li>İkinci yaklaşımda perde merkezine yakın çalış. Açıyı radyan cinsinden kullan.\[|x|\ll L\quad\Rightarrow\quad\sin\alpha\simeq\tan\alpha\simeq\alpha\]</li>
+<li>İki üçgenin bağıntısını eşitle ve x’i yalnız bırak.\[\frac{\Delta\ell}{d}\simeq\frac{|x|}{L}\]
+\[|x|\simeq L\frac{\Delta\ell}{d}\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[|x|\simeq\frac{L\Delta\ell}{d}\]
+
+\[L\gg d,\qquad\Delta\ell\simeq d|\sin\alpha|\]
+
+\[\tan\alpha=\frac{x}{L}\]
+
+\[|x|\ll L\quad\Rightarrow\quad\sin\alpha\simeq\tan\alpha\simeq\alpha\]
+
+\[\frac{\Delta\ell}{d}\simeq\frac{|x|}{L}\]
+
+\[|x|\simeq L\frac{\Delta\ell}{d}\]</pre></details>
+</details>
+<details class="fx" data-konu="not-70" data-simgeler="Δλ" id="f-aralik" data-label="A3b · Aydınlık ve karanlık saçak konumları">
+<summary><span class="fxhead"><span class="fxref">27 / A3b</span><strong>Aydınlık ve karanlık saçak konumları</strong></span>
+\[x_n\simeq n\frac{\lambda L}{d},\quad\Delta x\simeq\frac{\lambda L}{d}\]<span class="fxexpand">5 adım</span></summary><ol>
+<li>Maksimum koşulunu yol farkına yerleştir. İki tarafı işaretli n ile yaz.\[x_n\simeq\frac{Ln\lambda}{d},\quad n=0,\pm1,\pm2,\ldots\]</li>
+<li>Minimumlar iki komşu maksimumun ortasındadır.\[x_{\min,n}\simeq\left(n+\frac12\right)\frac{\lambda L}{d}\]</li>
+<li>Ardışık iki maksimumun konumlarını çıkar.\[\Delta x=x_{n+1}-x_n\]
+\[\Delta x\simeq\frac{(n+1)\lambda L}{d}-\frac{n\lambda L}{d}\]
+\[\Delta x\simeq\frac{\lambda L}{d}\]</li>
+<li>Bütün uzunlukları metreye çevir.\[\Delta x\simeq\frac{633\cdot10^{-9}\cdot1}{0{,}30\cdot10^{-3}}\,\mathrm{m}\]
+\[\Delta x\simeq2{,}11\cdot10^{-3}\,\mathrm{m}=2{,}11\,\mathrm{mm}\]</li>
+<li>İlk minimum merkezden yarım aralık uzaktadır. İkinci parlak çizgi iki aralık uzaktadır.\[|x_{\min,0}|\simeq1{,}055\,\mathrm{mm},\qquad x_2\simeq4{,}22\,\mathrm{mm}\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[x_n\simeq n\frac{\lambda L}{d},\quad\Delta x\simeq\frac{\lambda L}{d}\]
+
+\[x_n\simeq\frac{Ln\lambda}{d},\quad n=0,\pm1,\pm2,\ldots\]
+
+\[x_{\min,n}\simeq\left(n+\frac12\right)\frac{\lambda L}{d}\]
+
+\[\Delta x=x_{n+1}-x_n\]
+
+\[\Delta x\simeq\frac{(n+1)\lambda L}{d}-\frac{n\lambda L}{d}\]
+
+\[\Delta x\simeq\frac{\lambda L}{d}\]
+
+\[\Delta x\simeq\frac{633\cdot10^{-9}\cdot1}{0{,}30\cdot10^{-3}}\,\mathrm{m}\]
+
+\[\Delta x\simeq2{,}11\cdot10^{-3}\,\mathrm{m}=2{,}11\,\mathrm{mm}\]
+
+\[|x_{\min,0}|\simeq1{,}055\,\mathrm{mm},\qquad x_2\simeq4{,}22\,\mathrm{mm}\]</pre></details>
+</details>
+<details class="fx" data-konu="not-75" data-simgeler="Δλ" id="f-ikinci" data-label="A3c · İki simetrik maksimumdan dalga boyu">
+<summary><span class="fxhead"><span class="fxref">28 / A3c</span><strong>İki simetrik maksimumdan dalga boyu</strong></span>
+\[\lambda\simeq\frac{D\,d}{2nL}\]<span class="fxexpand">4 adım</span></summary><ol>
+<li>D, iki yandaki aynı mertebeden aydınlık çizgiler arası uzaklıktır. Pozitif n için simetriyi kullan.\[D=x_{+n}-x_{-n}=2x_n\]</li>
+<li>Verilen mertebe 2. İlk ikiye bölme merkeze olan uzaklığı verir.\[x_2=\frac{6{,}8}{2}\,\mathrm{mm}=3{,}4\,\mathrm{mm}\]</li>
+<li>İkinci ikiye bölme komşu saçak aralığını verir.\[\Delta x=\frac{x_2}{2}=1{,}7\,\mathrm{mm}\]</li>
+<li>Dalga boyunu yalnız bırak ve sayıları metreyle yaz.\[\lambda\simeq\frac{x_2d}{2L}=\frac{\Delta x\,d}{L}\]
+\[\lambda\simeq\frac{(3{,}4\cdot10^{-3})(0{,}30\cdot10^{-3})}{2\cdot1}\,\mathrm{m}\]
+\[\lambda\simeq5{,}10\cdot10^{-7}\,\mathrm{m}=510\,\mathrm{nm}\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[\lambda\simeq\frac{D\,d}{2nL}\]
+
+\[D=x_{+n}-x_{-n}=2x_n\]
+
+\[x_2=\frac{6{,}8}{2}\,\mathrm{mm}=3{,}4\,\mathrm{mm}\]
+
+\[\Delta x=\frac{x_2}{2}=1{,}7\,\mathrm{mm}\]
+
+\[\lambda\simeq\frac{x_2d}{2L}=\frac{\Delta x\,d}{L}\]
+
+\[\lambda\simeq\frac{(3{,}4\cdot10^{-3})(0{,}30\cdot10^{-3})}{2\cdot1}\,\mathrm{m}\]
+
+\[\lambda\simeq5{,}10\cdot10^{-7}\,\mathrm{m}=510\,\mathrm{nm}\]</pre></details>
+</details>
+</div>
+<div class="fxgroup" data-group="5"><h3>Schrödinger ve Born · Durumdan ölçüme</h3>
+<details class="fx" data-konu="schrodinger" data-simgeler="ψωℏ" id="f-hamilton" data-label="Slayt 44 · Açılım · Momentumdan Hamilton operatörüne">
+<summary><span class="fxhead"><span class="fxref">29 / Slayt 44 · Açılım</span><strong>Momentumdan Hamilton operatörüne</strong></span>
+\[\hat H=-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}+V(x,t)\]<span class="fxexpand">4 adım</span></summary><ol>
+<li>Klasik, düşük hızlı kinetik enerjide hız yerine momentum bölü kütleyi koy.\[W_{\mathrm{kin}}=\frac12mv^2=\frac{p^2}{2m}\]</li>
+<li>Konum gösteriminde momentum operatörünü kullan. Düzlem dalgada bu kuralın neden doğru momentumu verdiğine bak.\[\hat p=-i\hbar\frac{\partial}{\partial x}\]
+\[\psi=Ae^{i(kx-\omega t)},\quad\frac{\partial\psi}{\partial x}=ik\psi\]
+\[\hat p\psi=(-i\hbar)(ik)\psi=\hbar k\psi\]</li>
+<li>Genel bir dalga fonksiyonuna momentum operatörünü iki kez uygula. Eksi işareti sanal birimin karesinden gelir.\[\hat p^2\psi=(-i\hbar)^2\frac{\partial^2\psi}{\partial x^2}\]
+\[\hat p^2\psi=-\hbar^2\frac{\partial^2\psi}{\partial x^2}\]</li>
+<li>Kinetik ve potansiyel katkıları topla.\[\hat H\psi=\frac{\hat p^2}{2m}\psi+V(x,t)\psi\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[\hat H=-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}+V(x,t)\]
+
+\[W_{\mathrm{kin}}=\frac12mv^2=\frac{p^2}{2m}\]
+
+\[\hat p=-i\hbar\frac{\partial}{\partial x}\]
+
+\[\psi=Ae^{i(kx-\omega t)},\quad\frac{\partial\psi}{\partial x}=ik\psi\]
+
+\[\hat p\psi=(-i\hbar)(ik)\psi=\hbar k\psi\]
+
+\[\hat p^2\psi=(-i\hbar)^2\frac{\partial^2\psi}{\partial x^2}\]
+
+\[\hat p^2\psi=-\hbar^2\frac{\partial^2\psi}{\partial x^2}\]
+
+\[\hat H\psi=\frac{\hat p^2}{2m}\psi+V(x,t)\psi\]</pre></details>
+</details>
+<details class="fx" data-konu="not-81" data-simgeler="ψℏ" id="f-schrodinger" data-label="1. postulat · Zamana bağlı Schrödinger denklemi">
+<summary><span class="fxhead"><span class="fxref">30 / 1. postulat</span><strong>Zamana bağlı Schrödinger denklemi</strong></span>
+\[i\hbar\frac{\partial\psi}{\partial t}=\hat H\psi\]<span class="fxexpand">4 adım</span></summary><ol>
+<li>Föy bu gelişim yasasını postulat olarak verir. Aşağıdaki işlemler denklemin farklı yazılışlarını birbirine bağlar.\[i\hbar\frac{\partial\psi}{\partial t}=\left(-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}+V\right)\psi\]</li>
+<li>Operatörü dağıt. Zamana göre birinci, konuma göre ikinci türev vardır.\[i\hbar\frac{\partial\psi}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2}+V\psi\]</li>
+<li>İki tarafı iℏ ile böl. Sanal birimin tersini kullan.\[\frac{1}{i}=-i,\qquad\frac{\partial\psi}{\partial t}=-\frac{i}{\hbar}\hat H\psi\]</li>
+<li>Genel gelişim denklemiyle karşılaştır.\[Z\leftrightarrow\psi,\qquad F[\psi]=-\frac{i}{\hbar}\hat H\psi\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[i\hbar\frac{\partial\psi}{\partial t}=\hat H\psi\]
+
+\[i\hbar\frac{\partial\psi}{\partial t}=\left(-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}+V\right)\psi\]
+
+\[i\hbar\frac{\partial\psi}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2}+V\psi\]
+
+\[\frac{1}{i}=-i,\qquad\frac{\partial\psi}{\partial t}=-\frac{i}{\hbar}\hat H\psi\]
+
+\[Z\leftrightarrow\psi,\qquad F[\psi]=-\frac{i}{\hbar}\hat H\psi\]</pre></details>
+</details>
+<details class="fx" data-konu="schrodinger" data-simgeler="ρψ" id="f-elektron" data-label="Slayt 45–46 · Elektron girişimi ve ölçüm olasılığı">
+<summary><span class="fxhead"><span class="fxref">31 / Slayt 45–46</span><strong>Elektron girişimi ve ölçüm olasılığı</strong></span>
+\[\rho_{12}=|\psi_1+\psi_2|^2\]<span class="fxexpand">5 adım</span></summary><ol>
+<li>İki yol ayırt edilemiyorsa aynı ekran noktasına ait olasılık genliklerini topla. Her yolun ağırlığı genliğin içine dahildir.\[\psi=\psi_1+\psi_2\]</li>
+<li>Born kuralını uygula ve parantezleri aç.\[\rho_{12}=(\psi_1^*+\psi_2^*)(\psi_1+\psi_2)\]
+\[\rho_{12}=|\psi_1|^2+|\psi_2|^2+\psi_1^*\psi_2+\psi_2^*\psi_1\]</li>
+<li>Karışık terimler birbirinin eşleniğidir. Toplamları reel kısmın iki katıdır.\[\rho_{12}=\rho_1+\rho_2+2\operatorname{Re}(\psi_1^*\psi_2)\]</li>
+<li>Yollar tam ayırt edilebildiğinde girişim katkısı kaybolur. İki yolun ölçüm olasılığı katkıları toplanır.\[\rho_{\mathrm{yol}}=\rho_1+\rho_2\]</li>
+<li>Bir ekran aralığındaki beklenen kayıt sayısını toplam elektron sayısı N ile bul.\[\langle N_{[a,b]}\rangle=N\int_a^b\rho_{12}(x,t)\,dx\]</li>
+</ol><details class="tex"><summary>LaTeX kodunu göster</summary><pre>\[\rho_{12}=|\psi_1+\psi_2|^2\]
+
+\[\psi=\psi_1+\psi_2\]
+
+\[\rho_{12}=(\psi_1^*+\psi_2^*)(\psi_1+\psi_2)\]
+
+\[\rho_{12}=|\psi_1|^2+|\psi_2|^2+\psi_1^*\psi_2+\psi_2^*\psi_1\]
+
+\[\rho_{12}=\rho_1+\rho_2+2\operatorname{Re}(\psi_1^*\psi_2)\]
+
+\[\rho_{\mathrm{yol}}=\rho_1+\rho_2\]
+
+\[\langle N_{[a,b]}\rangle=N\int_a^b\rho_{12}(x,t)\,dx\]</pre></details>
+</details>
+</div>
+<p class="tiny"><a href="#basla">Başa dön</a></p></section>
+<!-- /Formüller -->
+</main>
+</body>
+</html>

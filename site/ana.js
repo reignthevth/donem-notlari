@@ -1,4 +1,4 @@
-// Ana sayfa: üç dersin föyleri ve sıradaki tekrarlar.
+// Ana sayfa: derslerin föyleri ve sıradaki tekrarlar.
 ;(() => {
   const P = TekrarPlan, {kacis} = Site
   const liste = document.getElementById("dersler"), sira = document.getElementById("sira")

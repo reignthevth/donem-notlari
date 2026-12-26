@@ -157,9 +157,9 @@
     const groups = [...main.querySelectorAll(".fxgroup")]
     const kart = cards.map((c,i) => {
       c.id ||= "f-"+(i+1)
-      c.dataset.label = c.querySelector("summary strong").textContent
-      const metin = sade(c.textContent+" "+(c.closest(".fxgroup")?.querySelector("h3")?.textContent || ""))
-      c.querySelector("summary").append(yeni('<span class="fxexpand">Adımlar</span>'))
+      c.dataset.label ||= c.querySelector("summary strong").textContent
+      const metin = sade((c.dataset.simgeler || "")+" "+c.textContent+" "+(c.closest(".fxgroup")?.querySelector("h3")?.textContent || ""))
+      if (!c.querySelector(".fxexpand")) c.querySelector("summary").append(yeni('<span class="fxexpand">Adımlar</span>'))
       c.append(yeni(`<div class="fxlinks">${c.dataset.konu?`<a href="#${c.dataset.konu}">← Konuya dön</a>`:"<span></span>"}<a href="#${c.closest("section").id}">Formül dizini ↑</a></div>`))
       return metin
     })
@@ -205,7 +205,7 @@
   // Föy içi arama. Metin, formüller çizilmeden önce okunur.
   const alanlar = [...main.querySelectorAll("p,h2,h3,li,details.fx")]
     .filter(x => !x.closest("#tekrar,.test,.bos,.flow [data-grafik]") && !(x.tagName!=="DETAILS" && x.closest("details.fx")) && x.textContent.trim())
-    .map((x,i) => ({id:x.id ||= "not-"+i, metin:(x.dataset.label || x.textContent).trim().replace(/\s+/g," "), ara:sade(x.textContent)}))
+    .map((x,i) => ({id:x.id ||= el("not-"+i) ? "arama-"+i : "not-"+i, metin:(x.dataset.label || x.textContent).trim().replace(/\s+/g," "), ara:sade(x.textContent)}))
   function look() {
     toggle(false)
     const key = sade(search.value.trim())

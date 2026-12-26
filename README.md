@@ -1,12 +1,20 @@
 # Dönem Notları
 
-Sinyaller ve Sistemler, Olasılık Teorisi ve Yüksek Matematik 3 için tek bir çalışma sitesi. Föyler şimdilik boştur.
+Sinyaller ve Sistemler, Olasılık Teorisi, Yüksek Matematik 3 ve FUB için ortak çalışma sitesi.
 
-- Ana sayfada üç ders, föylerin durumu ve sıradaki tekrarlar görünür.
+- Ana sayfada dört ders, föylerin durumu ve sıradaki tekrarlar görünür.
 - Her föyde altı adımlı tekrar takvimi, konu dizini, arama, test ve formül bölümü vardır.
 - `datas`, Übung sorularını ders ve föye göre şifreli olarak saklar.
 
 Çalışma kayıtları ve arşiv yalnızca kullandığın tarayıcıda durur. Cihazlar arasında eşitlenmez. Arşivin şifreli yedeği indirilebilir, tekrar takviminin yedeği yoktur.
+
+## FUB
+
+[Föy 1 · Klasik fizikten kuantum mekaniğine](fub/foy-01/) içinde 8 etkileşimli örnek, 15 soruluk test ve 31 formül kartı var. Formüller diğer föylerle aynı KaTeX altyapısını kullanır. Etkileşimli örnekler ve test bu föyün `deney.js` ve `deney.css` dosyalarındadır.
+
+Eski siteyle aynı tarayıcı ve alan adında kayıtlı bölüm işaretleri ve tekrar geçmişi ilk açılışta kopyalanır. Mevcut Dönem Notları kayıtlarının üzerine yazılmaz. Sonraki değişiklikler iki site arasında eşitlenmez.
+
+Şifreli sorular için `datas` sayfasında **FUB arşivini aktar** seçeneğini kullan. Dönem Notları arşivin varsa önce kilidini aç. Eski arşiv algılanmazsa `.fub` yedeğini **Yedek içe aktar** ile ekleyebilirsin. Henüz arşivin yoksa **Yedekten geri yükle** seçeneğini kullan. Her iki durumda da eski FUB parolan gerekir. Aynı sorular yeniden eklenmez.
 
 ## Yeni föy eklemek
 
@@ -43,7 +51,7 @@ Renkler ve yazı tipleri `site/tema.css` içindedir. Açık ve koyu görünüm c
 python3 -m http.server
 ```
 
-Tarih hesabının testleri: `node --test test/plan.test.cjs`
+Testleri çalıştırmak için `node --test test/*.cjs` komutunu kullan.
 
 ## Yayın
 
